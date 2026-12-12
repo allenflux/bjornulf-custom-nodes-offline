@@ -24,7 +24,6 @@ from io import BytesIO
 import json
 import threading
 import random
-import importlib
 import folder_paths
 import node_helpers
 import hashlib
@@ -175,7 +174,7 @@ def create_symlink(source, target_name, parent_dir=None):
 
 def download_file(url, destination_path, model_name, api_token=None):
     """Universal downloader with progress tracking"""
-    headers = {'Authorization': f'Bearer {api_token}'} if api_token else {}
+    headers = _download_headers(url, api_token)
     filename = f"{model_name}.safetensors"
     file_path = Path(destination_path) / filename
 
@@ -239,17 +238,35 @@ image_folders = {
 # Set up image folders using the function, placing links under input/Bjornulf/
 setup_image_folders(image_folders)
 
-def get_civitai():
-    import civitai
-    importlib.reload(civitai)
+def get_civitai(api_token=""):
+    """The SDK reads its process token at import. Do not switch identities per request."""
+    configured = os.environ.get("CIVITAI_API_TOKEN", "").strip()
+    if not configured:
+        raise ValueError(
+            "CivitAI 缺少 CIVITAI_API_TOKEN。请在服务启动环境设置 "
+            "CIVITAI_API_TOKEN=<你的令牌> 后重启，节点参数 api_token 留空。"
+        )
+    if api_token and api_token.strip() != configured:
+        raise ValueError(
+            "api_token 与服务端 CIVITAI_API_TOKEN 不一致。请清空节点的 api_token，"
+            "如需更换令牌请更新服务端配置并重启。"
+        )
+    try:
+        import civitai
+    except ImportError as exc:
+        raise RuntimeError("CivitAI 缺少 civitai SDK 或其依赖，请在 ComfyUI 环境离线安装后重启。") from exc
     return civitai
 
-# Check if the environment variable exists
-if "CIVITAI_API_TOKEN" not in os.environ:
-    os.environ["CIVITAI_API_TOKEN"] = "d5fc336223a367e6b503a14a10569825"
-# else:
-#     print("CIVITAI_API_TOKEN already exists in the environment.")
-import civitai
+
+def _download_headers(url, api_token):
+    if not api_token:
+        return {}
+    from urllib.parse import urlsplit
+    target = urlsplit(url)
+    if target.scheme != "https" or target.hostname not in ("civitai.com", "www.civitai.com", "civitai.green") or target.port not in (None, 443) or target.username is not None:
+        raise ValueError("civitai_token 只能用于受信任的 CivitAI HTTPS 下载地址。")
+    return {"Authorization": f"Bearer {api_token}"}
+
 
 # ======================
 # GENERATE WITH CIVITAI
@@ -261,7 +278,7 @@ class APIGenerateCivitAI:
         """Define the input types for the node."""
         return {
             "required": {
-                "api_token": ("STRING", {"default": "", "placeholder": "CivitAI API token"}),
+                "api_token": ("STRING", {"default": "", "placeholder": "留空，使用服务端 CIVITAI_API_TOKEN"}),
                 "prompt": ("STRING", {"multiline": True, "default": "RAW photo, face portrait photo of 26 y.o woman"}),
                 "negative_prompt": ("STRING", {
                     "multiline": True,
@@ -300,10 +317,7 @@ class APIGenerateCivitAI:
 
     def generate(self, api_token, prompt, negative_prompt, width, height, steps, cfg_scale, seed, number_of_images, timeout, model_urn="", add_LORA="", DO_NOT_WAIT=False, links_file="", LIST_from_style_selector=""):
         """Generate images or save links based on DO_NOT_WAIT."""
-        if not api_token:
-            raise ValueError("API token is required")
-        os.environ["CIVITAI_API_TOKEN"] = api_token
-        civitai = get_civitai()
+        civitai = get_civitai(api_token)
 
         empty_image = _om.guarded_zeros((1, 512, 512, 3))
 
@@ -453,7 +467,7 @@ class LoadCivitAILinks:
         """Define the input types for the node."""
         return {
             "required": {
-                "api_token": ("STRING", {"default": "", "placeholder": "CivitAI API token"}),
+                "api_token": ("STRING", {"default": "", "placeholder": "留空，使用服务端 CIVITAI_API_TOKEN"}),
                 "links_file_path": ("STRING", {
                     "default": "",
                     "placeholder": "Path to links file (priority if not empty)"
@@ -497,10 +511,7 @@ class LoadCivitAILinks:
 
     def load_images(self, api_token, links_file_path, selected_file, direct_links, auto_save=False):
         """Load images from links and optionally save them to style-based folders."""
-        if not api_token:
-            raise ValueError("API token is required")
-        os.environ["CIVITAI_API_TOKEN"] = api_token
-        civitai = get_civitai()
+        civitai = get_civitai(api_token)
 
         # Determine the source of links
         lines = None
@@ -730,10 +741,8 @@ class CivitAIModelSelectorSD15:
         if not os.path.exists(full_model_path):
             print(f"Downloading model {model_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = model_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file using class method
@@ -831,10 +840,8 @@ class CivitAIModelSelectorSDXL:
         if not os.path.exists(full_model_path):
             print(f"Downloading model {model_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = model_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file using class method
@@ -933,10 +940,8 @@ class CivitAIModelSelectorFLUX_D:
         if not os.path.exists(full_model_path):
             print(f"Downloading model {model_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = model_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file using class method
@@ -1034,10 +1039,8 @@ class CivitAIModelSelectorFLUX_S:
         if not os.path.exists(full_model_path):
             print(f"Downloading model {model_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = model_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file using class method
@@ -1135,10 +1138,8 @@ class CivitAIModelSelectorPony:
         if not os.path.exists(full_model_path):
             print(f"Downloading model {model_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = model_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file using class method
@@ -1210,12 +1211,10 @@ class CivitAILoraSelectorSD15:
             filename = f"{lora_name}.safetensors"
             file_path = os.path.join(destination_path, filename)
 
-            headers = {}
-            if api_token:
-                headers['Authorization'] = f'Bearer {api_token}'
+            headers = _download_headers(url, api_token)
 
             try:
-                print(f"Downloading from: {url}")
+                print("Downloading from CivitAI")
                 response = requests.get(url, headers=headers, stream=True)
                 response.raise_for_status()
 
@@ -1278,10 +1277,8 @@ class CivitAILoraSelectorSD15:
         if not os.path.exists(full_lora_path):
             print(f"Downloading LoRA {lora_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = lora_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file
@@ -1358,12 +1355,10 @@ class CivitAILoraSelectorSDXL:
             filename = f"{lora_name}.safetensors"
             file_path = os.path.join(destination_path, filename)
 
-            headers = {}
-            if api_token:
-                headers['Authorization'] = f'Bearer {api_token}'
+            headers = _download_headers(url, api_token)
 
             try:
-                print(f"Downloading from: {url}")
+                print("Downloading from CivitAI")
                 response = requests.get(url, headers=headers, stream=True)
                 response.raise_for_status()
 
@@ -1426,10 +1421,8 @@ class CivitAILoraSelectorSDXL:
         if not os.path.exists(full_lora_path):
             print(f"Downloading LoRA {lora_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = lora_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file
@@ -1506,12 +1499,10 @@ class CivitAILoraSelectorPONY:
             filename = f"{lora_name}.safetensors"
             file_path = os.path.join(destination_path, filename)
 
-            headers = {}
-            if api_token:
-                headers['Authorization'] = f'Bearer {api_token}'
+            headers = _download_headers(url, api_token)
 
             try:
-                print(f"Downloading from: {url}")
+                print("Downloading from CivitAI")
                 response = requests.get(url, headers=headers, stream=True)
                 response.raise_for_status()
 
@@ -1574,10 +1565,8 @@ class CivitAILoraSelectorPONY:
         if not os.path.exists(full_lora_path):
             print(f"Downloading LoRA {lora_info['name']}...")
             
-            # Construct download URL with token
+            # Keep credentials out of URLs
             download_url = lora_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 # Download the file
@@ -1661,12 +1650,10 @@ class CivitAILoraSelectorHunyuan:
             filename = f"{lora_name}.safetensors"
             file_path = os.path.join(destination_path, filename)
 
-            headers = {}
-            if api_token:
-                headers['Authorization'] = f'Bearer {api_token}'
+            headers = _download_headers(url, api_token)
 
             try:
-                print(f"Downloading from: {url}")
+                print("Downloading from CivitAI")
                 response = requests.get(url, headers=headers, stream=True)
                 response.raise_for_status()
 
@@ -1729,8 +1716,6 @@ class CivitAILoraSelectorHunyuan:
             print(f"Downloading LoRA {lora_info['name']}...")
             
             download_url = lora_info['download_url']
-            if civitai_token:
-                download_url += f"?token={civitai_token}" if '?' not in download_url else f"&token={civitai_token}"
 
             try:
                 download_file(download_url, lora_dir, lora_info['name'], civitai_token)
