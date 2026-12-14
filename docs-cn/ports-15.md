@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-14.md)　·　[下一页](ports-16.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Bjornulf_OllamaTalk`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Ollama Talk"]
-    A["user_prompt · STRING<br/>seed · INT<br/>max_tokens · INT<br/>vram_retention_minutes · INT<br/>另有 3 项"] -->|必填| N
-    B["OLLAMA_CONFIG<br/>context · STRING<br/>OLLAMA_JOB"] -->|可选| N
-    N -->|输出| Z["ollama_response · STRING<br/>updated_context · STRING<br/>system_prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🦙💬 Ollama Talk · 接线图](art/node-141.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -55,15 +45,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CharacterDescriptionGenerator`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Character Description Generator"]
-    A["character_file · COMBO"] -->|必填| N
-    N -->|输出| Z["sentences · STRING<br/>words · STRING<br/>name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🧑📝 Character Description Generator · 接线图](art/node-142.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,15 +60,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_FreeVRAM`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Free VRAM hack"]
-    A["anything · *"] -->|必填| N
-    N -->|输出| Z["*"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🧹 Free VRAM hack · 接线图](art/node-143.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,15 +73,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LatentResolutionSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Empty Latent Selector"]
-    A["resolution_preset · COMBO<br/>batch_size · INT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🩷 Empty Latent Selector · 接线图](art/node-144.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,17 +87,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_KokoroTTS`　·　菜单 `Bjornulf/Kokoro`
 
-```mermaid
-flowchart LR
-    N["Kokoro - Text to Speech"]
-    A["text · STRING<br/>voice · COMBO<br/>language · COMBO<br/>speed · FLOAT<br/>另有 4 项"] -->|必填| N
-    B["connect_to_workflow · *"] -->|可选| N
-    N -->|输出| Z["AUDIO<br/>audio_path · STRING<br/>audio_full_path · STRING<br/>audio_duration · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📝➜🔊 Kokoro - Text to Speech · 接线图](art/node-145.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,17 +111,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_APIGenerateCivitAI`　·　菜单 `Civitai`
 
-```mermaid
-flowchart LR
-    N["API Image Generator (CivitAI)"]
-    A["api_token · STRING<br/>prompt · STRING<br/>negative_prompt · STRING<br/>width · INT<br/>另有 6 项"] -->|必填| N
-    B["model_urn · STRING<br/>add_LORA · STRING<br/>DO_NOT_WAIT · BOOLEAN<br/>links_file · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>generation_info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![☁🎨 API Image Generator (CivitAI) 🎨☁ · 接线图](art/node-146.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,17 +139,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_APIGenerateCivitAIAddLORA`　·　菜单 `Civitai`
 
-```mermaid
-flowchart LR
-    N["Add Lora (API ONLY - CivitAI)"]
-    A["lora_urn · STRING<br/>strength · FLOAT"] -->|必填| N
-    B["add_LORA"] -->|可选| N
-    N -->|输出| Z["add_LORA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![☁👑 Add Lora (API ONLY - CivitAI) 👑☁ · 接线图](art/node-147.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -218,17 +154,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadCivitAILinks`　·　菜单 `Civitai`
 
-```mermaid
-flowchart LR
-    N["Load CivitAI Links"]
-    A["api_token · STRING<br/>links_file_path · STRING<br/>selected_file · COMBO<br/>direct_links · STRING"] -->|必填| N
-    B["auto_save · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>status_info · STRING<br/>LIST_style · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🕑🤖 Load CivitAI Links · 接线图](art/node-148.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -247,15 +173,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextToVariable`　·　菜单 `Custom`
 
-```mermaid
-flowchart LR
-    N["Set Variable from Text"]
-    A["variable_name · STRING<br/>text_value · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📌🅰️ Set Variable from Text · 接线图](art/node-149.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -269,15 +187,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_loadImageBase64Transparency`　·　菜单 `EasyUse/Image/LoadImage`
 
-```mermaid
-flowchart LR
-    N["Load Image Base64 (Transparency)"]
-    A["base64_data · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🖼 Load Image Base64 (Transparency) · 接线图](art/node-150.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

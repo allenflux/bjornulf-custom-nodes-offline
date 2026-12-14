@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-15.md)　·　[下一页](ports-17.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_APIGenerateFalAI`　·　菜单 `FalAI`
 
-```mermaid
-flowchart LR
-    N["API Image Generator (FalAI)"]
-    A["api_token · STRING<br/>model · COMBO<br/>prompt · STRING<br/>number_of_images · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>generation_info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![☁🎨 API Image Generator (FalAI) 🎨☁ · 接线图](art/node-151.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,17 +40,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_APIGenerateGPT4o`　·　菜单 `OpenAI API`
 
-```mermaid
-flowchart LR
-    N["API Image Generator (openai  gpt-image-1)"]
-    A["api_key · STRING<br/>prompt · STRING<br/>size · COMBO"] -->|必填| N
-    B["background · COMBO<br/>moderation · COMBO<br/>output_format · COMBO<br/>quality · COMBO<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![☁🎨 API Image Generator (openai, gpt-image-1) · 接线图](art/node-152.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,15 +60,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_MathNode`　·　菜单 `Utilities/Math`
 
-```mermaid
-flowchart LR
-    N["Basic Math"]
-    A["operation · COMBO<br/>num_inputs · INT"] -->|必填| N
-    N -->|输出| Z["FLOAT<br/>INT<br/>STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🧮 Basic Math · 接线图](art/node-153.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -102,15 +76,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AudioPreview`　·　菜单 `audio`
 
-```mermaid
-flowchart LR
-    N["Audio Preview (Audio player)"]
-    A["audio_path · STRING<br/>autoplay · BOOLEAN<br/>loop · BOOLEAN"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔊▶ Audio Preview (Audio player) · 接线图](art/node-154.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -126,17 +92,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_PlayAudio`　·　菜单 `audio`
 
-```mermaid
-flowchart LR
-    N["Play Audio"]
-    A["anything · *"] -->|必填| N
-    B["AUDIO<br/>audio_path · STRING"] -->|可选| N
-    N -->|输出| Z["anything · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔊▶ Play Audio · 接线图](art/node-155.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -151,15 +107,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_HorizontalCutAndShift`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Horizontal Cut and Shift"]
-    A["image · IMAGE<br/>X · INT<br/>Y · INT<br/>Z · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔪🖼 Horizontal Cut and Shift 🔼🔽 · 接线图](art/node-156.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -176,15 +124,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_PreviewFirstImage`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Preview (first) image"]
-    B["images · IMAGE<br/>path · STRING"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼👁 Preview (first) image · 接线图](art/node-157.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -199,17 +139,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ReassembleImageGrid`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Reassemble Image/Video Grid"]
-    A["original · IMAGE<br/>rows · INT<br/>columns · INT"] -->|必填| N
-    B["part_1 · IMAGE<br/>part_2 · IMAGE<br/>part_3 · IMAGE<br/>part_4 · IMAGE<br/>另有 9 项"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼📹🔨 Reassemble Image/Video Grid · 接线图](art/node-158.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -237,15 +167,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_SplitImageGrid`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Split Image/Video Grid"]
-    A["image · IMAGE<br/>rows · INT<br/>columns · INT<br/>MODIFIED_part_index · INT"] -->|必填| N
-    N -->|输出| Z["part_1 · IMAGE<br/>part_2 · IMAGE<br/>part_3 · IMAGE<br/>part_4 · IMAGE<br/>另有 9 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼📹🔪 Split Image/Video Grid · 接线图](art/node-159.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -273,15 +195,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ImageUpscaleWithModelTransparency`　·　菜单 `image/upscaling`
 
-```mermaid
-flowchart LR
-    N["Upscale Image with Transparency (with model)"]
-    A["upscale_model · UPSCALE_MODEL<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼 Upscale Image with Transparency (with model) · 接线图](art/node-160.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

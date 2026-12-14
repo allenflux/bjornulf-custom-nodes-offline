@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Bjornulf_WriteTextPickMeChain`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Write Pick Me Chain"]
-    A["picked · BOOLEAN<br/>text · STRING"] -->|必填| N
-    B["pickme_chain · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>chain_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![✒👉 Write Pick Me Chain · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -49,17 +39,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_WriteTextAdvanced`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Advanced Write Text"]
-    A["text · STRING"] -->|必填| N
-    B["variables · STRING<br/>seed · INT"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![✒🗔🅰️ Advanced Write Text · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -76,15 +56,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AnythingToText`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Anything to Text"]
-    A["anything · *"] -->|必填| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![✨➜📝 Anything to Text · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,15 +69,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AnythingToFloat`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Anything to Float"]
-    A["anything · *"] -->|必填| N
-    N -->|输出| Z["float · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![✨➜🔢 Anything to Float · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -118,15 +82,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AnythingToInt`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Anything to Int"]
-    A["anything · *"] -->|必填| N
-    N -->|输出| Z["integer · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![✨➜🔢 Anything to Int · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -139,15 +95,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextGeneratorScene`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Scene)"]
-    A["seed · INT<br/>scene_type · COMBO<br/>time_period · COMBO<br/>weather_condition · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["GEN_SCENE · GEN_SCENE STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌄📝 Text Generator (Scene) · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,15 +113,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_WriteTextPickMeGlobal`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Global Write Pick Me"]
-    A["global_pickme_id · STRING<br/>picked · BOOLEAN<br/>text · STRING"] -->|必填| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌎✒👉 Global Write Pick Me · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,15 +130,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_GlobalSeedManager`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Global Seed Manager"]
-    A["seed · INT"] -->|必填| N
-    N -->|输出| Z["new_seed_INT · INT<br/>new_seed_STRING · STRING<br/>previous_seed_INT · INT<br/>all_seeds_LIST · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌎🎲 Global Seed Manager · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -214,15 +146,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadTextPickMeGlobal`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Global Pick Me"]
-    A["global_pickme_id · STRING"] -->|必填| N
-    N -->|输出| Z["picked_text · STRING<br/>picked_text_as_variable · STRING<br/>random · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌎📥 Load Global Pick Me · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -237,15 +161,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_StyleSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Style Selector (  or   or   ) + Civitai urn"]
-    A["category · COMBO<br/>style · COMBO<br/>model · COMBO<br/>seed · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["selected_category · STRING<br/>selected_style_LIST · STRING<br/>recommended_with_selected_category · STRING<br/>random_LIST_with_selected_category · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎨📜 Style Selector (🎲 or ♻ or ♻📑) + Civitai urn · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

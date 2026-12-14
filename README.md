@@ -1,25 +1,20 @@
-# Bjornulf custom nodes
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Bjornulf Custom Nodes · 逐边调整蒙版的扩展与柔化范围"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/137-numbered-lines.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 把提示词处理、LoRA 选择、蒙版和音视频工具放进同一套工作流。例如，先整理角色描述，再选择对应的 LoRA，最后用音视频同步节点检查成片。调用外部生成服务时需要配置对应接口。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/137-numbered-lines.json)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["接入目标蒙版"] --> B["扩展矩形边界"] --> C["分别柔化四条边"] --> D["输出过渡蒙版"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![接入目标蒙版 → 扩展矩形边界 → 分别柔化四条边 → 输出过渡蒙版](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.1.13**　·　**162** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install bjornulf-custom-nodes-offline@1.1.13 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install bjornulf-custom-nodes-offline@1.1.13 --mode local --no-deps -
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -197,6 +192,10 @@ comfy node install bjornulf-custom-nodes-offline@1.1.13 --mode local --no-deps -
 | [🖼 Upscale Image with Transparency (with model)](docs-cn/ports-16.md#node-160) | `Bjornulf_ImageUpscaleWithModelTransparency` | 2 / 0 | `IMAGE` |
 | [🦙 Ollama Configuration ⚙](docs-cn/ports-17.md#node-161) | `Bjornulf_OllamaConfig` | 2 / 0 | `OLLAMA_CONFIG` |
 | [🔛📝 Match 10 Text to Input](docs-cn/ports-17.md#node-162) | `Bjornulf_MatchTextToInput` | 1 / 21 | `*` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 

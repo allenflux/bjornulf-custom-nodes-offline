@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Bjornulf_APIGenerateFlux`　·　菜单 `BFL API`
 
-```mermaid
-flowchart LR
-    N["API Image Generator (Black Forest Labs - Flux)"]
-    A["api_key · STRING<br/>prompt · STRING<br/>model · COMBO<br/>aspect_ratio · COMBO<br/>另有 3 项"] -->|必填| N
-    B["seed · INT<br/>safety_tolerance · INT<br/>raw · BOOLEAN<br/>image_prompt_strength · FLOAT<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![☁🎨 API Image Generator (Black Forest Labs - Flux) 🎨☁ · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -57,15 +47,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_PauseResume`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Paused. Resume or Stop  Pick"]
-    A["input · *<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![⏸️ Paused. Resume or Stop, Pick 👇 · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -79,15 +61,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_PickInput`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Paused. Select input  Pick"]
-    A["number_of_inputs · INT<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![⏸️ Paused. Select input, Pick 👇 · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -101,15 +75,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RemoveTransparency`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Remove image Transparency (alpha)"]
-    A["image · IMAGE<br/>recover_background · BOOLEAN<br/>background_color · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![▢➜⬛ Remove image Transparency (alpha) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,17 +90,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_APIGenerateStability`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["API Image Generator (Stability - Stable Diffusion)"]
-    A["api_key · STRING<br/>prompt · STRING"] -->|必填| N
-    B["negative_prompt · STRING<br/>aspect_ratio · COMBO<br/>seed · INT<br/>output_format · COMBO<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![☁🎨 API Image Generator (Stability - Stable Diffusion) 🎨☁ · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -153,17 +109,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoopBasicBatch`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Loop"]
-    A["nb_loops · INT<br/>default_text · STRING"] -->|必填| N
-    B["input · *"] -->|可选| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![♻ Loop · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,15 +124,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CombineTextsByLines`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Loop (All Lines from input   combine by lines)"]
-    A["number_of_inputs · INT<br/>number_of_lines · INT"] -->|必填| N
-    N -->|输出| Z["line_1 · STRING<br/>line_2 · STRING<br/>line_3 · STRING<br/>line_4 · STRING<br/>另有 46 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![♻ Loop (All Lines from input 🔗 combine by lines) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -251,15 +189,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoopAllLines`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Loop (All Lines from input)"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![♻ Loop (All Lines from input) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -272,15 +202,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoopSamplers`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Loop (All Samplers)"]
-    A["sampler_name · COMBO"] -->|必填| N
-    N -->|输出| Z["sampler_name · COMBO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![♻ Loop (All Samplers) · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -293,15 +215,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoopSchedulers`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Loop (All Schedulers)"]
-    A["scheduler · COMBO"] -->|必填| N
-    N -->|输出| Z["scheduler · COMBO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![♻ Loop (All Schedulers) · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

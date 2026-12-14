@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-12.md)　·　[下一页](ports-14.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Bjornulf_TextGeneratorCharacterObject`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Object for Character)"]
-    A["object_selection · COMBO<br/>custom_object · STRING<br/>CUSTOM_PROMPT_PREFIX · STRING<br/>CUSTOM_PROMPT_SUFFIX · STRING"] -->|必填| N
-    B["add_GEN_OBJECT · GEN_OBJECT STRING"] -->|可选| N
-    N -->|输出| Z["GEN_OBJECT · GEN_OBJECT STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧👨‍🔧📝 Text Generator (Object for Character) · 接线图](art/node-121.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +38,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_OpenAIVisionNode`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["OpenAI Vision Node"]
-    A["image · IMAGE<br/>prompt · STRING<br/>model · COMBO<br/>api_key · STRING"] -->|必填| N
-    N -->|输出| Z["analysis · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔮 OpenAI Vision Node · 接线图](art/node-122.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,17 +54,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CombineBackgroundOverlay`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["+  Stack two images (Background+Overlay alpha)"]
-    A["background · IMAGE<br/>overlay · IMAGE<br/>horizontal_position · FLOAT<br/>vertical_position · FLOAT"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼+🖼 Stack two images (Background+Overlay alpha) · 接线图](art/node-123.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,15 +72,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ImageMaskCutter`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Cut Image with Mask"]
-    A["image · IMAGE<br/>mask · MASK"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼✂ Cut Image with Mask · 接线图](art/node-124.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -122,17 +86,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_imagesToVideo`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["images to video (FFMPEG Save Video)"]
-    A["images · IMAGE<br/>fps · FLOAT<br/>name_prefix · STRING<br/>use_python_ffmpeg · BOOLEAN"] -->|必填| N
-    B["audio · AUDIO<br/>audio_path · STRING<br/>FFMPEG_CONFIG_JSON · STRING"] -->|可选| N
-    N -->|输出| Z["comment · STRING<br/>ffmpeg_command · STRING<br/>video_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼➜📹 images to video (FFMPEG Save Video) · 接线图](art/node-125.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,17 +109,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ImagesListToVideo`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Images to Video path (tmp video) (FFmpeg)"]
-    A["images · IMAGE<br/>fps · FLOAT"] -->|必填| N
-    B["audio_path · STRING<br/>audio · AUDIO<br/>FFMPEG_CONFIG_JSON · STRING"] -->|可选| N
-    N -->|输出| Z["video_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼➜📹 Images to Video path (tmp video) (FFmpeg) · 接线图](art/node-126.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -182,15 +126,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_GrayscaleTransform`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Image to grayscale (black   white)"]
-    A["image · IMAGE<br/>preserve_alpha · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼➜🔲 Image to grayscale (black & white) · 接线图](art/node-127.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -204,15 +140,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_FourImageViewer`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Preview 1-4 images (compare)"]
-    B["image_1 · IMAGE<br/>image_2 · IMAGE<br/>image_3 · IMAGE<br/>image_4 · IMAGE"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼👁 Preview 1-4 images (compare) · 接线图](art/node-128.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -230,15 +158,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_SelectImageFromList`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Select an Image  Pick"]
-    A["all_images · IMAGE<br/>selection · INT"] -->|必填| N
-    N -->|输出| Z["selected_image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼👈 Select an Image, Pick · 接线图](art/node-129.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +172,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_SaveBjornulfLobeChat`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Save image for Bjornulf LobeChat"]
-    A["image · IMAGE"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼💬 Save image for Bjornulf LobeChat · 接线图](art/node-130.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

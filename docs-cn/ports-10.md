@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-09.md)　·　[下一页](ports-11.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_LoadTextFromPath`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Text From Path"]
-    A["file_path · STRING"] -->|必填| N
-    N -->|输出| Z["text · STRING<br/>filename · STRING<br/>full_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load Text From Path · 接线图](art/node-091.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,17 +36,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadGlobalVariables`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Global Variables"]
-    A["seed · INT"] -->|必填| N
-    B["filename · STRING<br/>file_list · COMBO<br/>connect_to_workflow · *"] -->|可选| N
-    N -->|输出| Z["variables · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🅰️ Load Global Variables · 接线图](art/node-092.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -70,15 +52,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAILoraSelectorPONY`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Lora Pony (+Download from CivitAi)"]
-    A["image · COMBO<br/>model · MODEL<br/>clip · CLIP<br/>strength_model · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>name · STRING<br/>civitai_url · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥👑 Load Lora Pony (+Download from CivitAi) · 接线图](art/node-093.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,15 +74,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAILoraSelectorSD15`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Lora SD1.5 (+Download from CivitAi)"]
-    A["image · COMBO<br/>model · MODEL<br/>clip · CLIP<br/>strength_model · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>name · STRING<br/>civitai_url · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥👑 Load Lora SD1.5 (+Download from CivitAi) · 接线图](art/node-094.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,15 +96,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAILoraSelectorSDXL`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Lora SDXL (+Download from CivitAi)"]
-    A["image · COMBO<br/>model · MODEL<br/>clip · CLIP<br/>strength_model · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>name · STRING<br/>civitai_url · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥👑 Load Lora SDXL (+Download from CivitAi) · 接线图](art/node-095.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,17 +118,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoaderLoraWithPath`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Lora with Path"]
-    A["model · MODEL<br/>lora_path · STRING<br/>strength_model · FLOAT<br/>strength_clip · FLOAT"] -->|必填| N
-    B["clip · CLIP"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥👑 Load Lora with Path · 接线图](art/node-096.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -189,15 +137,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAILoraSelectorHunyuan`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Lora Hunyuan Video (+Download from CivitAi)"]
-    A["image · COMBO<br/>model · MODEL<br/>clip · CLIP<br/>strength_model · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>name · STRING<br/>civitai_url · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥👑📹 Load Lora Hunyuan Video (+Download from CivitAi) · 接线图](art/node-097.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,15 +159,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadImageWithTransparencyFromPath`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Image with Transparency From Path"]
-    A["image_path · STRING"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>image_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🖼 Load Image with Transparency From Path · 接线图](art/node-098.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +174,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadImageWithTransparency`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Image with Transparency"]
-    A["image · COMBO"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>image_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🖼 Load Image with Transparency ▢ · 接线图](art/node-099.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -265,15 +189,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadImagesFromSelectedFolder`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Images from output folder"]
-    A["selected_folder · COMBO"] -->|必填| N
-    N -->|输出| Z["Images resolution 1 · IMAGE<br/>Images resolution 2 · IMAGE<br/>Images resolution 3 · IMAGE<br/>Images resolution 4 · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🖼📂 Load Images from output folder · 接线图](art/node-100.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

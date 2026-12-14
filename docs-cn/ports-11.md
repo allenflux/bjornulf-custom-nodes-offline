@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-10.md)　·　[下一页](ports-12.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_ImageNoteLoadImage`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Image Note (Load image)"]
-    A["image · COMBO<br/>note · STRING<br/>note_2 · STRING<br/>note_3 · STRING"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>image_path · STRING<br/>note · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥🖼📒 Image Note (Load image) · 接线图](art/node-101.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +40,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_VideoPingPong`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["video PingPong"]
-    B["images · IMAGE<br/>video_path · STRING<br/>use_python_ffmpeg · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGES · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹 video PingPong · 接线图](art/node-102.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -71,17 +55,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ConvertVideo`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Convert Video (FFmpeg)"]
-    A["video_path · STRING<br/>output_filename · STRING<br/>use_python_ffmpeg · BOOLEAN"] -->|必填| N
-    B["FFMPEG_CONFIG_JSON · STRING"] -->|可选| N
-    N -->|输出| Z["video_path · STRING<br/>ffmpeg_command · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹➜📹 Convert Video (FFmpeg) · 接线图](art/node-103.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,15 +74,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_VideoToImagesList`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Video Path to Images (Load video)"]
-    A["video_path · STRING<br/>frame_interval · INT<br/>max_frames · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>initial_fps · FLOAT<br/>new_fps · FLOAT<br/>total_frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹➜🖼 Video Path to Images (Load video) · 接线图](art/node-104.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -126,17 +92,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_VideoPreview`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Video Preview"]
-    A["fps_for_IMAGES · FLOAT<br/>autoplay · BOOLEAN<br/>mute · BOOLEAN<br/>loop · BOOLEAN"] -->|必填| N
-    B["video_path · STRING<br/>IMAGES · IMAGE"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹👁 Video Preview · 接线图](art/node-105.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +111,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CombineVideoAudio`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Combine Video + Audio"]
-    B["IMAGES · IMAGE<br/>AUDIO<br/>audio_path · STRING<br/>video_path · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["video_path · STRING<br/>video_duration · FLOAT<br/>fps · FLOAT<br/>number_of_frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹🔊 Combine Video + Audio · 接线图](art/node-106.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,15 +131,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_VideoDetails`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Video details (FFmpeg)"]
-    A["video_path · STRING<br/>ffprobe_path · STRING<br/>use_python_ffmpeg · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["filename · STRING<br/>video_path · STRING<br/>width · INT<br/>height · INT<br/>另有 12 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹🔍 Video details (FFmpeg) ⚙ · 接线图](art/node-107.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -221,17 +161,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ConcatVideos`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Concat Videos (FFmpeg)"]
-    A["number_of_videos · INT<br/>output_filename · STRING<br/>use_python_ffmpeg · BOOLEAN"] -->|必填| N
-    B["FFMPEG_CONFIG_JSON · STRING"] -->|可选| N
-    N -->|输出| Z["concat_path · STRING<br/>ffmpeg_command · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹🔗 Concat Videos (FFmpeg) · 接线图](art/node-108.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -250,17 +180,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ConcatVideosFromList`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Concat Videos from list (FFmpeg)"]
-    A["files · STRING<br/>output_filename · STRING<br/>use_python_ffmpeg · BOOLEAN"] -->|必填| N
-    B["FFMPEG_CONFIG_JSON · STRING"] -->|可选| N
-    N -->|输出| Z["concat_path · STRING<br/>ffmpeg_command · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📹🔗 Concat Videos from list (FFmpeg) · 接线图](art/node-109.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -279,17 +199,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_IfElse`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["If-Else (input / compare_with)"]
-    A["input · *<br/>input_type · COMBO<br/>send_if_true · *<br/>compare_with · STRING"] -->|必填| N
-    B["send_if_false · *"] -->|可选| N
-    N -->|输出| Z["output · *<br/>rejected · *<br/>input_type · STRING<br/>true_or_false · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔀 If-Else (input / compare_with) · 接线图](art/node-110.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

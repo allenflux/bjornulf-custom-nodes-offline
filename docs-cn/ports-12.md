@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-11.md)　·　[下一页](ports-13.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Bjornulf_ScramblerCharacter`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text scrambler (  Character)"]
-    A["text · STRING<br/>seed · INT"] -->|必填| N
-    B["image_styles · BOOLEAN<br/>ages · BOOLEAN<br/>sex · BOOLEAN<br/>body_types · BOOLEAN<br/>另有 9 项"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔀🎲 Text scrambler (🧑 Character) · 接线图](art/node-111.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -58,15 +48,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_XTTSConfig`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["TTS Configuration"]
-    A["TTS_url · STRING<br/>language · COMBO<br/>speaker_wav · STRING"] -->|必填| N
-    N -->|输出| Z["TTS_URL<br/>TTS_LANGUAGE<br/>TTS_SPEAKER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔊 TTS Configuration ⚙ · 接线图](art/node-112.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -83,17 +65,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_SpeechToText`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["STT - Speech to Text"]
-    A["model_size · COMBO"] -->|必填| N
-    B["AUDIO<br/>audio_path · STRING<br/>video_path · STRING"] -->|可选| N
-    N -->|输出| Z["transcript · STRING<br/>detected_language · STRING<br/>language_name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔊➜📝 STT - Speech to Text · 接线图](art/node-113.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,17 +83,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AudioVideoSync`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Audio Video Sync"]
-    A["max_speedup · FLOAT<br/>max_slowdown · FLOAT"] -->|必填| N
-    B["IMAGES · IMAGE<br/>AUDIO<br/>audio_path · STRING<br/>audio_duration · FLOAT<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["sync_IMAGES · IMAGE<br/>sync_AUDIO · AUDIO<br/>sync_audio_path · STRING<br/>sync_video_path · STRING<br/>另有 5 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔊📹 Audio Video Sync · 接线图](art/node-114.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -149,15 +111,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CombineTexts`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Combine (Texts)"]
-    A["number_of_inputs · INT<br/>delimiter · COMBO"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔗 Combine (Texts) · 接线图](art/node-115.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -171,15 +125,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_SwitchAnything`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Anything Switch On/Off"]
-    A["anything · *<br/>switch · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["anything · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔛✨ Anything Switch On/Off · 接线图](art/node-116.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,15 +139,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_SwitchText`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Switch On/Off"]
-    A["STRING<br/>switch · BOOLEAN<br/>ONLY_ME_combine_text · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔛📝 Text Switch On/Off · 接线图](art/node-117.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,15 +154,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AddLineNumbers`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Add line numbers"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔢 Add line numbers · 接线图](art/node-118.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -237,15 +167,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextToStringAndSeed`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text with random Seed"]
-    A["text · STRING<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["text · STRING<br/>random_seed · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔢🎲 Text with random Seed · 接线图](art/node-119.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -260,17 +182,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextGenerator`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Image Text Generator"]
-    A["seed · INT<br/>camera_angle · COMBO<br/>shot_type · COMBO<br/>multi_char_action · COMBO<br/>另有 2 项"] -->|必填| N
-    B["GEN_STYLE · GEN_STYLE STRING<br/>GEN_CHARACTER · GEN_CHARACTER STRING<br/>GEN_SCENE · GEN_SCENE STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔥📝 Image Text Generator 📝🔥 · 接线图](art/node-120.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

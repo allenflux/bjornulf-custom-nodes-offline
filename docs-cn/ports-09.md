@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-08.md)　·　[下一页](ports-10.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_ModelClipVaeSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Model-Clip-Vae selector (  or   or   )"]
-    A["number_of_inputs · INT<br/>selected_number · INT<br/>model_1 · MODEL<br/>clip_1 · CLIP<br/>另有 9 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>current_selection · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📝👈 Model-Clip-Vae selector (🎲 or ♻ or ♻📑) · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -57,17 +49,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LineSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Line selector (  or   or   )"]
-    A["text · STRING<br/>line_number · INT<br/>RANDOM · BOOLEAN<br/>LOOP · BOOLEAN<br/>另有 3 项"] -->|必填| N
-    B["variables · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>remaining_cycles · INT<br/>current_line · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📝👈🅰️ Line selector (🎲 or ♻ or ♻📑) · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +71,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextSplitin10`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text split in 10"]
-    A["input_string · STRING<br/>delimiter · STRING<br/>ignore_before_equals · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["part1 · STRING<br/>part2 · STRING<br/>part3 · STRING<br/>part4 · STRING<br/>另有 6 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📝🔪 Text split in 10 · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,15 +95,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextSplitin5`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text split in 5"]
-    A["input_string · STRING<br/>delimiter · STRING<br/>ignore_before_equals · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["part1 · STRING<br/>part2 · STRING<br/>part3 · STRING<br/>part4 · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📝🔪 Text split in 5 · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -148,15 +114,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAIModelSelectorFLUX_D`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load checkpoint FLUX Dev (+Download from CivitAi)"]
-    A["image · COMBO<br/>civitai_token · STRING"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>name · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load checkpoint FLUX Dev (+Download from CivitAi) · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,15 +132,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAIModelSelectorFLUX_S`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load checkpoint FLUX Schnell (+Download from CivitAi)"]
-    A["image · COMBO<br/>civitai_token · STRING"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>name · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load checkpoint FLUX Schnell (+Download from CivitAi) · 接线图](art/node-086.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -200,15 +150,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAIModelSelectorPony`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load checkpoint Pony (+Download from CivitAi)"]
-    A["image · COMBO<br/>civitai_token · STRING"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>name · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load checkpoint Pony (+Download from CivitAi) · 接线图](art/node-087.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +168,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAIModelSelectorSD15`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load checkpoint SD1.5 (+Download from CivitAi)"]
-    A["image · COMBO<br/>civitai_token · STRING"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>name · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load checkpoint SD1.5 (+Download from CivitAi) · 接线图](art/node-088.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +186,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CivitAIModelSelectorSDXL`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load checkpoint SDXL (+Download from CivitAi)"]
-    A["image · COMBO<br/>civitai_token · STRING"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>name · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load checkpoint SDXL (+Download from CivitAi) · 接线图](art/node-089.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -278,15 +204,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_LoadTextFromFolder`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Load Text From Bjornulf Folder"]
-    A["text_file · COMBO"] -->|必填| N
-    N -->|输出| Z["text · STRING<br/>filename · STRING<br/>full_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📥 Load Text From Bjornulf Folder · 接线图](art/node-090.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

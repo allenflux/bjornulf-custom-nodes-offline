@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)　·　[下一页](ports-07.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_ShowInt`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Show (Int)"]
-    A["INT"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👁 Show (Int) · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ShowJson`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Show (JSON)"]
-    A["STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👁 Show (JSON) · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ShowStringText`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Show (String/Text)"]
-    A["STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👁 Show (String/Text) · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -87,15 +63,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ShowText`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Show (Text  Int  Float)"]
-    A["text_int_float · *"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👁 Show (Text, Int, Float) · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,17 +77,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_AllLoraSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Combine Loras  Lora stack"]
-    A["number_of_loras · INT<br/>model · MODEL<br/>clip · CLIP"] -->|必填| N
-    B["lora_1 · COMBO<br/>strength_model_1 · FLOAT<br/>strength_clip_1 · FLOAT<br/>lora_2 · COMBO<br/>另有 56 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>lora_paths · STRING<br/>lora_names · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👑 Combine Loras, Lora stack · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -198,15 +156,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextGeneratorOutfitFemale`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Outfit Female)"]
-    A["seed · INT<br/>top · COMBO<br/>COLOR_top · COMBO<br/>bottom · COMBO<br/>另有 24 项"] -->|必填| N
-    N -->|输出| Z["GEN_OUTFIT · GEN_OUTFIT STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👗 Text Generator (Outfit Female) · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,15 +196,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextGeneratorOutfitMale`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Outfit Male)"]
-    A["seed · INT<br/>top · COMBO<br/>COLOR_top · COMBO<br/>bottom · COMBO<br/>另有 20 项"] -->|必填| N
-    N -->|输出| Z["GEN_OUTFIT · GEN_OUTFIT STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👚 Text Generator (Outfit Male) · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -290,17 +232,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextGeneratorCharacterMale`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Character Male)"]
-    A["enabled · BOOLEAN<br/>number_of_characters · INT<br/>seed · INT<br/>location_on_image · COMBO<br/>另有 12 项"] -->|必填| N
-    B["add_GEN_CHARACTER · GEN_CHARACTER STRING<br/>GEN_OUTFIT · GEN_OUTFIT STRING<br/>GEN_POSE · GEN_POSE STRING"] -->|可选| N
-    N -->|输出| Z["GEN_CHARACTER · GEN_CHARACTER STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👨‍🦰📝 Text Generator (Character Male) · 接线图](art/node-058.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -331,17 +263,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_TextGeneratorCharacterFemale`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Character Female)"]
-    A["enabled · BOOLEAN<br/>number_of_characters · INT<br/>seed · INT<br/>location_on_image · COMBO<br/>另有 13 项"] -->|必填| N
-    B["add_GEN_CHARACTER · GEN_CHARACTER STRING<br/>GEN_OUTFIT · GEN_OUTFIT STRING<br/>GEN_POSE · GEN_POSE STRING"] -->|可选| N
-    N -->|输出| Z["GEN_CHARACTER · GEN_CHARACTER STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👩‍🦰📝 Text Generator (Character Female) · 接线图](art/node-059.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -373,15 +295,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_BoundingRectangleMask`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Convert mask to rectangle"]
-    A["mask · MASK<br/>up · INT<br/>down · INT<br/>right · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👺➜▢ Convert mask to rectangle · 接线图](art/node-060.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

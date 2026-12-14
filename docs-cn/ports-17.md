@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-16.md)
 
@@ -13,15 +13,7 @@
 
 工作流标识 `Bjornulf_OllamaConfig`　·　菜单 `ollama`
 
-```mermaid
-flowchart LR
-    N["Ollama Configuration"]
-    A["ollama_url · STRING<br/>model_name · STRING"] -->|必填| N
-    N -->|输出| Z["OLLAMA_CONFIG"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🦙 Ollama Configuration ⚙ · 接线图](art/node-161.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -35,17 +27,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_MatchTextToInput`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Match 10 Text to Input"]
-    A["input_text · STRING"] -->|必填| N
-    B["input_1 · *<br/>input_2 · *<br/>input_3 · *<br/>input_4 · *<br/>另有 17 项"] -->|可选| N
-    N -->|输出| Z["*"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔛📝 Match 10 Text to Input · 接线图](art/node-162.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

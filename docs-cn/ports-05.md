@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_TextGeneratorStyle`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Text Generator (Style)"]
-    A["category · COMBO<br/>style · COMBO<br/>color_palette · COMBO<br/>lighting_type · COMBO<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["GEN_STYLE · GEN_STYLE STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎨📝 Text Generator (Style) · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -49,15 +41,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomModelClipVae`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random (Model+Clip+Vae)"]
-    A["number_of_inputs · INT<br/>model_1 · MODEL<br/>clip_1 · CLIP<br/>vae_1 · VAE<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 Random (Model+Clip+Vae) · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -79,15 +63,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomTexts`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random (Texts)"]
-    A["number_of_inputs · INT<br/>number_of_random · INT<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 Random (Texts) · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -102,15 +78,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomFloatNode`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random Float"]
-    A["min_value · FLOAT<br/>max_value · FLOAT<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["FLOAT<br/>STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 Random Float · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -126,15 +94,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomIntNode`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random Integer"]
-    A["min_value · INT<br/>max_value · INT<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["INT<br/>STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 Random Integer · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,15 +110,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomLineFromInput`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random line from input"]
-    A["text · STRING<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 Random line from input · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -172,17 +124,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomModelSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random Load checkpoint (Model Selector)"]
-    A["number_of_models · INT"] -->|必填| N
-    B["model_1 · COMBO<br/>model_2 · COMBO<br/>model_3 · COMBO<br/>model_4 · COMBO<br/>另有 7 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>model_path · STRING<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 Random Load checkpoint (Model Selector) · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,17 +153,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomLoraSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random Lora Selector"]
-    A["number_of_loras · INT<br/>model · MODEL<br/>clip · CLIP<br/>strength_model · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["lora_1 · COMBO<br/>lora_2 · COMBO<br/>lora_3 · COMBO<br/>lora_4 · COMBO<br/>另有 7 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>lora_path · STRING<br/>lora_name · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲👑 Random Lora Selector · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -253,15 +185,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_RandomImage`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Random Image"]
-    A["number_of_images · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲🖼 Random Image · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -274,15 +198,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ShowFloat`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Show (Float)"]
-    A["FLOAT"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👁 Show (Float) · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

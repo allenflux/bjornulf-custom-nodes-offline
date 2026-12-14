@@ -1,4 +1,4 @@
-# Bjornulf\_custom\_nodes · 接线图册
+# Bjornulf Custom Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-13.md)　·　[下一页](ports-15.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bjornulf_ImageNote`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Image Note"]
-    B["images · IMAGE<br/>image_path · STRING<br/>note · STRING<br/>note_2 · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["image_path · STRING<br/>note · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼📒 Image Note · 接线图](art/node-131.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -49,15 +41,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_ImageDetails`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Image Details"]
-    A["image_input · IMAGE"] -->|必填| N
-    N -->|输出| Z["WIDTH · INT<br/>HEIGHT · INT<br/>HAS_TRANSPARENCY · BOOL<br/>ORIENTATION · STRING<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼🔍 Image Details · 接线图](art/node-132.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,15 +61,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_CombineImages`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Combine Images"]
-    A["number_of_images · INT<br/>all_in_one · BOOLEAN<br/>image_1 · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼🔗 Combine Images · 接线图](art/node-133.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -102,17 +78,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_MergeImagesHorizontally`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Merge Images/Videos    (Horizontally)"]
-    A["image1 · IMAGE<br/>image2 · IMAGE"] -->|必填| N
-    B["image3 · IMAGE<br/>image4 · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼🖼 Merge Images/Videos 📹📹 (Horizontally) · 接线图](art/node-134.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -128,17 +94,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_MergeImagesVertically`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Merge Images/Videos    (Vertically)"]
-    A["image1 · IMAGE<br/>image2 · IMAGE"] -->|必填| N
-    B["image3 · IMAGE<br/>image4 · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🖼🖼 Merge Images/Videos 📹📹 (Vertically) · 接线图](art/node-135.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -154,15 +110,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_GreenScreenToTransparency`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Green Screen to Transparency"]
-    A["image · IMAGE<br/>threshold · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🟩➜▢ Green Screen to Transparency · 接线图](art/node-136.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,17 +126,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_OllamaSystemJobSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Ollama Job Selector"]
-    A["selected_prompt · COMBO"] -->|必填| N
-    B["OLLAMA_PERSONA<br/>custom_prompt_prefix · STRING"] -->|可选| N
-    N -->|输出| Z["OLLAMA_JOB<br/>prompt_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🦙 Ollama Job Selector 👇 · 接线图](art/node-137.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -204,17 +142,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_OllamaSystemPersonaSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Ollama Persona Selector"]
-    A["selected_prompt · COMBO"] -->|必填| N
-    B["custom_prompt_prefix · STRING"] -->|可选| N
-    N -->|输出| Z["OLLAMA_PERSONA<br/>prompt_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🦙 Ollama Persona Selector 👇 · 接线图](art/node-138.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,17 +157,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_OllamaImageVision`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Ollama Vision"]
-    A["IMAGE<br/>OLLAMA_VISION_PROMPT · STRING<br/>vram_retention_minutes · INT<br/>seed · INT<br/>另有 1 项"] -->|必填| N
-    B["OLLAMA_CONFIG<br/>context · STRING"] -->|可选| N
-    N -->|输出| Z["response · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🦙👁 Ollama Vision · 接线图](art/node-139.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -258,17 +176,7 @@ flowchart LR
 
 工作流标识 `Bjornulf_OllamaVisionPromptSelector`　·　菜单 `Bjornulf`
 
-```mermaid
-flowchart LR
-    N["Ollama Vision Prompt Selector"]
-    A["prompt_type · COMBO"] -->|必填| N
-    B["prefix_custom_prompt · STRING<br/>suffix_custom_prompt · STRING"] -->|可选| N
-    N -->|输出| Z["OLLAMA_VISION_PROMPT · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🦙👁 Ollama Vision Prompt Selector · 接线图](art/node-140.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
