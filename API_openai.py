@@ -81,7 +81,8 @@ class APIGenerateGPT4o:
         response = requests.post(
             "https://api.openai.com/v1/images/generations",
             headers=headers,
-            json=payload
+            json=payload,
+            timeout=(10, 90),
         )
         if response.status_code != 200:
             raise Exception(f"API request failed: {response.text}")

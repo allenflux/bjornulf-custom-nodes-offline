@@ -91,16 +91,6 @@ class ModelClipVaeSelector:
         return float("NaN") if LOOP_SEQUENTIAL else (number_of_inputs, selected_number, RANDOM, LOOP, LOOP_SEQUENTIAL, jump, kwargs.get('seed', 0))
 
 # Add routes for counter management
-@PromptServer.instance.routes.post("/reset_model_selector_counter")
-async def reset_model_selector_counter(request):
-    counter_file = os.path.join("Bjornulf", "model_selector_counter.txt")
-    try:
-        os.remove(counter_file)
-        return web.json_response({"success": True}, status=200)
-    except FileNotFoundError:
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
 
 @PromptServer.instance.routes.post("/get_model_selector_counter")
 async def get_model_selector_counter(request):

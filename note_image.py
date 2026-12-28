@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -64,6 +65,7 @@ class ImageNote:
 
     def process_image(self, images=None, image_path="", note="", note_2="", note_3="", prompt=None, extra_pnginfo=None):
         """Process the image and associate all notes."""
+        image_path = _safe.media(image_path)
         output_note = ""
         ui_images = []
 

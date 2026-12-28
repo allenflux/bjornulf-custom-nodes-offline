@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 
 class SaveText:
@@ -18,6 +19,7 @@ class SaveText:
     
     def save_text(self, text, filepath):
         # Validate file extension
+        filepath = _safe.checked(os.path.abspath(filepath), ["Bjornulf/Text", __import__("folder_paths").get_output_directory()], {".txt"})
         if not filepath.lower().endswith('.txt'):
             raise ValueError("Output file must be a .txt file")
             

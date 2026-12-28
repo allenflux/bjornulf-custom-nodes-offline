@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import shutil
 
@@ -17,6 +18,7 @@ class SaveTmpVideo:
 
     def save_video(self, video_path):
         # Ensure the output directory exists
+        video_path = _safe.media(video_path)
         os.makedirs("./output", exist_ok=True)
 
         # Verify the video file exists

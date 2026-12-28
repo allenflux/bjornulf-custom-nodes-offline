@@ -1,3 +1,5 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import os
 import uuid
 import subprocess
@@ -7,7 +9,6 @@ import numpy as np
 from PIL import Image
 import wave
 import json
-import ffmpeg
 
 class ImagesListToVideo:
     @classmethod
@@ -50,7 +51,7 @@ class ImagesListToVideo:
                 "-y"
             ]
 
-        cmd = [config["ffmpeg"]["path"]] if config["ffmpeg"]["path"] else ["ffmpeg"]
+        cmd = [_safe.tool(config["ffmpeg"]["path"],"ffmpeg")] if _safe.tool(config["ffmpeg"]["path"],"ffmpeg") else ["ffmpeg"]
         
         # Handle framerate - use force_fps if enabled
         cmd.extend(["-framerate", str(config["video"]["fps"]["force_fps"] if config["video"]["fps"]["enabled"] else fps)])
@@ -93,6 +94,7 @@ class ImagesListToVideo:
         return cmd
 
     def images_to_video(self, images, fps=30, audio_path="", audio=None, FFMPEG_CONFIG_JSON=None):
+        audio_path = _safe.media(audio_path)
         config = self.parse_ffmpeg_config(FFMPEG_CONFIG_JSON)
         
         output_dir = os.path.join("Bjornulf", "images_to_video")
@@ -142,7 +144,7 @@ class ImagesListToVideo:
                     
                     # Now add audio
                     audio_cmd = [
-                        config["ffmpeg"]["path"] if config and config["ffmpeg"]["path"] else "ffmpeg",
+                        _safe.tool(config["ffmpeg"]["path"],"ffmpeg") if config and _safe.tool(config["ffmpeg"]["path"],"ffmpeg") else "ffmpeg",
                         "-i", temp_video,
                         "-i", temp_audio_path,
                         "-c:v", "copy"

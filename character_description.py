@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import json
 
@@ -25,6 +26,7 @@ class CharacterDescriptionGenerator:
     CATEGORY = "Bjornulf"
 
     def generate_descriptions(self, character_file):
+        character_file = _safe.leaf(character_file)
         current_dir = os.path.dirname(os.path.realpath(__file__))
         file_path = os.path.join(current_dir, "characters", character_file)
 

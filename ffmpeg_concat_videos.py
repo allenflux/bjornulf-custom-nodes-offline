@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import subprocess
 from pathlib import Path
 import os
@@ -43,13 +44,13 @@ class ConcatVideos:
         video_paths = [kwargs[f"video_path_{i}"] for i in range(1, number_of_videos + 1) 
                       if f"video_path_{i}" in kwargs]
         
-        video_paths = [os.path.abspath(path) for path in video_paths]
+        video_paths = [_safe.media(path) for path in video_paths]
         for path in video_paths:
             if not Path(path).exists():
                 raise ValueError(f"Video path does not exist: {path}")
 
         # Ensure output filename has mp4 extension
-        output_filename = Path(output_filename).with_suffix('.mp4')
+        output_filename = Path(_safe.leaf(output_filename)).with_suffix('.mp4')
         output_path = self.output_dir / output_filename
         
         # Create concat file with absolute paths
@@ -132,7 +133,7 @@ class ConcatVideos:
                 # If FFMPEG_CONFIG_JSON provided, modify command
                 if FFMPEG_CONFIG_JSON:
                     cmd = [
-                        config.get('ffmpeg', {}).get('path', 'ffmpeg'), '-y',
+                        _safe.tool(config.get('ffmpeg', {}).get('path', 'ffmpeg'),'ffmpeg'), '-y',
                         '-f', 'concat',
                         '-safe', '0',
                         '-i', str(concat_file)

@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 from server import PromptServer
 import aiohttp.web as web
@@ -41,7 +42,7 @@ class LoadTextFromFolder:
         try:
             if text_file == "no_files_found":
                 raise ValueError("No text files found in Bjornulf/Text folder")
-            filepath = os.path.join(self.default_dir, text_file)
+            filepath = _safe.checked(text_file, [self.default_dir], {".txt"},file=True)
             if not os.path.exists(filepath):
                 raise ValueError(f"File not found: {filepath}")
             full_path = os.path.abspath(filepath)
@@ -84,6 +85,7 @@ class LoadTextFromPath:
 
     def load_text(self, file_path):
         try:
+            file_path = _safe.checked(os.path.abspath(file_path), ["Bjornulf/Text", __import__("folder_paths").get_input_directory(), __import__("folder_paths").get_output_directory()], {".txt"},file=True)
             # Validate file extension
             if not file_path.lower().endswith('.txt'):
                 raise ValueError("File must be a .txt file")

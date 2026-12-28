@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -39,7 +40,7 @@ import subprocess
 def get_civitai_base_paths():
     """Returns common paths for CivitAI integration"""
     custom_nodes_dir = Path(__file__).parent.parent.parent.parent
-    civitai_base_path = custom_nodes_dir / "ComfyUI" / "custom_nodes" / "Bjornulf_custom_nodes" / "civitai"
+    civitai_base_path = Path(__file__).resolve().parent / "civitai"
     return custom_nodes_dir, civitai_base_path, civitai_base_path  # Last one is parsed_models_path
 
 def setup_checkpoint_directory(model_type):
@@ -68,143 +69,21 @@ def setup_image_folders(folder_specs, parent_dir=""):
     for folder_name, sub_path in folder_specs.items():
         full_path = civitai_base_path / sub_path
         folder_paths.add_model_folder_path(folder_name, str(full_path))
-        create_symlink(full_path, folder_name, parent_dir)
 
-# Code works, tested on linux and windows
-def create_symlink(source, target_name, parent_dir=None):
-    """Creates a symlink inside the ComfyUI/input directory on Linux and Windows."""
-    if os.name == 'nt':  # Windows
-        comfyui_input = Path("ComfyUI/input")
-    else:
-        comfyui_input = Path("input")
-        # Ensure the input directory exists
-        comfyui_input.mkdir(parents=True, exist_ok=True)
-
-    if parent_dir:
-        parent_path = comfyui_input / parent_dir
-        parent_path.mkdir(parents=True, exist_ok=True)
-        target = parent_path / target_name
-    else:
-        target = comfyui_input / target_name
-
-    # Windows handling remains unchanged
-    if os.name == 'nt':
-        if not target.exists():
-            try:
-                base_path = Path(__file__).resolve().parent  # Get script location
-                source_path = base_path / "ComfyUI" / source  # Ensure it points inside ComfyUI
-                try:
-                    target.symlink_to(source_path, target_is_directory=source_path.is_dir())
-                    #print(f"✅ Symlink created: {target} -> {source_path}")
-                except OSError:
-                    if source_path.is_dir():
-                        cmd = [
-                            "powershell",
-                            "New-Item",
-                            "-ItemType",
-                            "Junction",
-                            "-Path",
-                            str(target),
-                            "-Value",
-                            str(source_path)
-                        ]
-                        subprocess.run(cmd, check=True, shell=True, 
-                                      stdout=subprocess.DEVNULL, 
-                                      stderr=subprocess.DEVNULL)
-                        #print(f"✅ Junction created: {target} -> {source_path}")
-                    else:
-                        print(f"❌ Failed to create symlink/junction for {target_name}.")
-            except Exception as e:
-                print(f"❌ Failed to create symlink for {target_name}: {e}")
-    else:  # Linux handling with complete error management
-        try:
-            # Check if source is already absolute path
-            if os.path.isabs(source):
-                source_path = Path(source)
-                
-                # Check if the source exists with the given case
-                if not source_path.exists():
-                    # Try case variations for Bjornulf/bjornulf part of the path
-                    if 'Bjornulf_custom_nodes' in str(source_path):
-                        alt_source_path = Path(str(source_path).replace('Bjornulf_custom_nodes', 'bjornulf_custom_nodes'))
-                        if alt_source_path.exists():
-                            source_path = alt_source_path
-                    elif 'bjornulf_custom_nodes' in str(source_path):
-                        alt_source_path = Path(str(source_path).replace('bjornulf_custom_nodes', 'Bjornulf_custom_nodes'))
-                        if alt_source_path.exists():
-                            source_path = alt_source_path
-                
-                # If still doesn't exist after trying case variations
-                if not source_path.exists():
-                    print(f"❌ Source path doesn't exist (checked both cases): {source}")
-                    return
-            else:
-                # For relative paths
-                source_path = Path(source).absolute()
-                if not source_path.exists():
-                    print(f"❌ Source path doesn't exist: {source_path}")
-                    return
-                
-            # Force remove target if it exists (regardless of type)
-            if target.exists() or target.is_symlink():
-                try:
-                    if target.is_dir() and not target.is_symlink():
-                        import shutil
-                        shutil.rmtree(target)
-                    else:
-                        os.unlink(target)
-                except Exception as e:
-                    print(f"❌ Failed to remove existing target {target}: {e}")
-                    return
-            
-            # Create the symlink
-            try:
-                os.symlink(source_path, target, target_is_directory=source_path.is_dir())
-                #print(f"✅ Symlink created: {target} -> {source_path}")
-            except Exception as e:
-                # Try with explicit target_is_directory set based on source
-                try:
-                    os.symlink(source_path, target, target_is_directory=True)
-                    #print(f"✅ Symlink created with explicit directory flag: {target} -> {source_path}")
-                except Exception as e2:
-                    print(f"❌ Failed to create symlink for {target_name}: {e2}")
-                    
-        except Exception as e:
-            print(f"❌ Failed to create symlink for {target_name}: {e}")
 
 def download_file(url, destination_path, model_name, api_token=None):
     """Universal downloader with progress tracking"""
     headers = _download_headers(url, api_token)
     filename = f"{model_name}.safetensors"
-    file_path = Path(destination_path) / filename
+    file_path = Path(_safe.checked(_safe.leaf(filename),[destination_path],{".safetensors"}))
 
     try:
-        with requests.get(url, headers=headers, stream=True) as response:
-            response.raise_for_status()
-            file_size = int(response.headers.get('content-length', 0))
-            
-            # Initialize progress tracking if file size is known
-            if file_size > 0:
-                downloaded = 0
-                bar_width = 20  # Fixed width for the progress bar
-            
-            with open(file_path, 'wb') as f:
-                for chunk in response.iter_content(chunk_size=8192):
-                    if chunk:
-                        f.write(chunk)
-                        # Progress bar logic
-                        if file_size > 0:
-                            downloaded += len(chunk)
-                            progress = min(100, int((downloaded / file_size) * 100))
-                            num_hashes = int(progress / (100 / bar_width))
-                            bar = "[" + "#" * num_hashes + " " * (bar_width - num_hashes) + "]"
-                            percentage = f"{progress:3d}%"
-                            print(f"\r{bar} {percentage}", end="", flush=True)
-            
-            # Add a newline after download completes to avoid overwriting
-            if file_size > 0:
-                print()  # Moves to the next line after completion
-                        
+        from ._safe_net import bounded_download_to_file
+        bounded_download_to_file(
+            url, file_path, headers=headers,
+            connect_timeout=10, read_timeout=60, total_timeout=600,
+            max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+        )
         return str(file_path)
     except Exception as e:
         raise RuntimeError(f"Download failed: {str(e)}")
@@ -212,14 +91,6 @@ def download_file(url, destination_path, model_name, api_token=None):
 # Set up main checkpoint directory
 _, civitai_base_path, parsed_models_path = get_civitai_base_paths()
 bjornulf_checkpoint_path = Path(folder_paths.models_dir) / "checkpoints" / "Bjornulf_civitAI"
-bjornulf_checkpoint_path.mkdir(parents=True, exist_ok=True)
-
-# Register the main checkpoint folder
-checkpoint_folders = list(folder_paths.folder_names_and_paths["checkpoints"])
-if str(bjornulf_checkpoint_path) not in checkpoint_folders:
-    checkpoint_folders.append(str(bjornulf_checkpoint_path))
-    folder_paths.folder_names_and_paths["checkpoints"] = tuple(checkpoint_folders)
-
 # Define image folders
 image_folders = {
     "sdxl_1.0": "sdxl_1.0",
@@ -259,6 +130,8 @@ def get_civitai(api_token=""):
 
 
 def _download_headers(url, api_token):
+    if os.environ.get("COMFYUI_OFFLINE_ALLOW_DOWNLOAD") != "1":
+        raise RuntimeError("缺少本地 CivitAI 模型，请预置权重。在线下载须由管理员设置 COMFYUI_OFFLINE_ALLOW_DOWNLOAD=1。")
     if not api_token:
         return {}
     from urllib.parse import urlsplit
@@ -375,7 +248,7 @@ class APIGenerateCivitAI:
             existing_files = [f for f in os.listdir(self.links_dir) if f.startswith(base_name) and f.endswith(".txt")]
             next_number = max([int(f[len(base_name):-4]) for f in existing_files] or [0]) + 1
             file_name = f"{date_str}_{next_number:03d}.txt"
-            file_path = os.path.join(self.links_dir, links_file if links_file else file_name)
+            file_path = _safe.checked(_safe.leaf(links_file or file_name),[self.links_dir],{'.txt'})
             mode = 'a' if links_file else 'w'
             if not file_path.endswith(".txt"):
                 file_path += ".txt"
@@ -403,11 +276,11 @@ class APIGenerateCivitAI:
         for job in jobs:
             try:
                 image_url = self.check_job_status(job['token'], job['job_id'], timeout)
-                image_response = requests.get(image_url)
-                if image_response.status_code != 200:
-                    raise ConnectionError(f"Image download failed: {image_response.status_code}")
-
-                img = Image.open(BytesIO(image_response.content)).convert('RGB')
+                from ._safe_net import bounded_download_bytes
+                _st, _h, _raw = bounded_download_bytes(image_url, connect_timeout=10, read_timeout=30, total_timeout=60, max_bytes=64 * 1024 * 1024, allow_redirects=True, validate_ssrf=True, raise_for_status=False, return_response_meta=True)
+                if _st != 200:
+                    raise ConnectionError(f"Image download failed: {_st}")
+                img = Image.open(BytesIO(_raw)).convert('RGB')
                 img_tensor = torch.from_numpy(np.array(img).astype(np.float32) / 255.0)
                 images.append(img_tensor.unsqueeze(0))
                 infos.append(self.format_generation_info(job['input_data'], job['token'], job['job_id'], image_url))
@@ -516,12 +389,13 @@ class LoadCivitAILinks:
         # Determine the source of links
         lines = None
         if links_file_path:
+            links_file_path = _safe.checked(os.path.abspath(links_file_path), [self.links_dir], {".txt"},file=True)
             if not os.path.exists(links_file_path):
                 raise ValueError(f"File path '{links_file_path}' does not exist")
             with open(links_file_path, 'r') as f:
                 lines = f.readlines()
         elif selected_file != "Not selected":
-            file_path = os.path.join(self.links_dir, selected_file)
+            file_path = _safe.checked(_safe.leaf(selected_file),[self.links_dir],{'.txt'},file=True)
             if not os.path.exists(file_path):
                 raise ValueError(f"Selected file '{file_path}' does not exist")
             with open(file_path, 'r') as f:
@@ -572,22 +446,22 @@ class LoadCivitAILinks:
 
                 # Download and process the image
                 image_url = job_status['result'].get('blobUrl')
-                image_response = requests.get(image_url)
-                if image_response.status_code != 200:
+                from ._safe_net import bounded_download_bytes
+                _st, _h, _raw = bounded_download_bytes(image_url, connect_timeout=10, read_timeout=30, total_timeout=60, max_bytes=64 * 1024 * 1024, allow_redirects=True, validate_ssrf=True, raise_for_status=False, return_response_meta=True)
+                if _st != 200:
                     status_info["failed"] += 1
                     continue
-
-                img = Image.open(BytesIO(image_response.content))
+                img = Image.open(BytesIO(_raw))
                 if img.mode != 'RGB':
                     img = img.convert('RGB')
 
                 # Auto-save if enabled and style is available
                 if auto_save and len(parts) == 6:
                     style_folder = style.replace(" ", "_")  # Replace spaces with underscores
-                    save_dir = os.path.join(folder_paths.get_output_directory(), "civitai_autosave", style_folder)
+                    save_dir = _safe.output(os.path.join("civitai_autosave",_safe.leaf(style_folder)),None)
                     os.makedirs(save_dir, exist_ok=True)
                     file_name = f"{job_id}.png"
-                    file_path = os.path.join(save_dir, file_name)
+                    file_path = _safe.checked(_safe.leaf(file_name),[save_dir],{".png"})
                     img.save(file_path)
 
                 # Convert to tensor and collect
@@ -769,7 +643,7 @@ class CivitAIModelSelectorSD15:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -869,7 +743,7 @@ class CivitAIModelSelectorSDXL:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -968,7 +842,7 @@ class CivitAIModelSelectorFLUX_D:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -1067,7 +941,7 @@ class CivitAIModelSelectorFLUX_S:
     def IS_CHANGED(s, image):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -1166,7 +1040,7 @@ class CivitAIModelSelectorPony:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -1209,31 +1083,18 @@ class CivitAILoraSelectorSD15:
             Download file with proper authentication headers and simple progress bar.
             """
             filename = f"{lora_name}.safetensors"
-            file_path = os.path.join(destination_path, filename)
+            file_path = _safe.checked(_safe.leaf(filename),[destination_path],{".safetensors"})
 
             headers = _download_headers(url, api_token)
 
             try:
+                from ._safe_net import bounded_download_to_file
                 print("Downloading from CivitAI")
-                response = requests.get(url, headers=headers, stream=True)
-                response.raise_for_status()
-
-                file_size = int(response.headers.get('content-length', 0))
-                block_size = 8192
-                downloaded = 0
-
-                with open(file_path, 'wb') as f:
-                    for chunk in response.iter_content(chunk_size=block_size):
-                        if chunk:
-                            f.write(chunk)
-                            downloaded += len(chunk)
-                            
-                            if file_size > 0:
-                                progress = int(50 * downloaded / file_size)
-                                bars = '=' * progress + '-' * (50 - progress)
-                                percent = (downloaded / file_size) * 100
-                                print(f'\rProgress: [{bars}] {percent:.1f}%', end='')
-
+                bounded_download_to_file(
+                    url, file_path, headers=headers,
+                    connect_timeout=10, read_timeout=60, total_timeout=600,
+                    max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+                )
                 print(f"\nFile downloaded successfully to: {file_path}")
                 return file_path
 
@@ -1309,7 +1170,7 @@ class CivitAILoraSelectorSD15:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -1353,31 +1214,18 @@ class CivitAILoraSelectorSDXL:
             Download file with proper authentication headers and simple progress bar.
             """
             filename = f"{lora_name}.safetensors"
-            file_path = os.path.join(destination_path, filename)
+            file_path = _safe.checked(_safe.leaf(filename),[destination_path],{".safetensors"})
 
             headers = _download_headers(url, api_token)
 
             try:
+                from ._safe_net import bounded_download_to_file
                 print("Downloading from CivitAI")
-                response = requests.get(url, headers=headers, stream=True)
-                response.raise_for_status()
-
-                file_size = int(response.headers.get('content-length', 0))
-                block_size = 8192
-                downloaded = 0
-
-                with open(file_path, 'wb') as f:
-                    for chunk in response.iter_content(chunk_size=block_size):
-                        if chunk:
-                            f.write(chunk)
-                            downloaded += len(chunk)
-                            
-                            if file_size > 0:
-                                progress = int(50 * downloaded / file_size)
-                                bars = '=' * progress + '-' * (50 - progress)
-                                percent = (downloaded / file_size) * 100
-                                print(f'\rProgress: [{bars}] {percent:.1f}%', end='')
-
+                bounded_download_to_file(
+                    url, file_path, headers=headers,
+                    connect_timeout=10, read_timeout=60, total_timeout=600,
+                    max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+                )
                 print(f"\nFile downloaded successfully to: {file_path}")
                 return file_path
 
@@ -1453,7 +1301,7 @@ class CivitAILoraSelectorSDXL:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -1497,31 +1345,18 @@ class CivitAILoraSelectorPONY:
             Download file with proper authentication headers and simple progress bar.
             """
             filename = f"{lora_name}.safetensors"
-            file_path = os.path.join(destination_path, filename)
+            file_path = _safe.checked(_safe.leaf(filename),[destination_path],{".safetensors"})
 
             headers = _download_headers(url, api_token)
 
             try:
+                from ._safe_net import bounded_download_to_file
                 print("Downloading from CivitAI")
-                response = requests.get(url, headers=headers, stream=True)
-                response.raise_for_status()
-
-                file_size = int(response.headers.get('content-length', 0))
-                block_size = 8192
-                downloaded = 0
-
-                with open(file_path, 'wb') as f:
-                    for chunk in response.iter_content(chunk_size=block_size):
-                        if chunk:
-                            f.write(chunk)
-                            downloaded += len(chunk)
-                            
-                            if file_size > 0:
-                                progress = int(50 * downloaded / file_size)
-                                bars = '=' * progress + '-' * (50 - progress)
-                                percent = (downloaded / file_size) * 100
-                                print(f'\rProgress: [{bars}] {percent:.1f}%', end='')
-
+                bounded_download_to_file(
+                    url, file_path, headers=headers,
+                    connect_timeout=10, read_timeout=60, total_timeout=600,
+                    max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+                )
                 print(f"\nFile downloaded successfully to: {file_path}")
                 return file_path
 
@@ -1597,7 +1432,7 @@ class CivitAILoraSelectorPONY:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         
@@ -1648,31 +1483,18 @@ class CivitAILoraSelectorHunyuan:
     def load_lora(self, image, model, clip, strength_model, strength_clip, civitai_token):
         def download_file(url, destination_path, lora_name, api_token=None):
             filename = f"{lora_name}.safetensors"
-            file_path = os.path.join(destination_path, filename)
+            file_path = _safe.checked(_safe.leaf(filename),[destination_path],{".safetensors"})
 
             headers = _download_headers(url, api_token)
 
             try:
+                from ._safe_net import bounded_download_to_file
                 print("Downloading from CivitAI")
-                response = requests.get(url, headers=headers, stream=True)
-                response.raise_for_status()
-
-                file_size = int(response.headers.get('content-length', 0))
-                block_size = 8192
-                downloaded = 0
-
-                with open(file_path, 'wb') as f:
-                    for chunk in response.iter_content(chunk_size=block_size):
-                        if chunk:
-                            f.write(chunk)
-                            downloaded += len(chunk)
-                            
-                            if file_size > 0:
-                                progress = int(50 * downloaded / file_size)
-                                bars = '=' * progress + '-' * (50 - progress)
-                                percent = (downloaded / file_size) * 100
-                                print(f'\rProgress: [{bars}] {percent:.1f}%', end='')
-
+                bounded_download_to_file(
+                    url, file_path, headers=headers,
+                    connect_timeout=10, read_timeout=60, total_timeout=600,
+                    max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+                )
                 print(f"\nFile downloaded successfully to: {file_path}")
                 return file_path
 
@@ -1742,7 +1564,7 @@ class CivitAILoraSelectorHunyuan:
     def IS_CHANGED(s, image, **kwargs):
         if image == "none":
             return ""
-        image_path = os.path.join(civitai_base_path, image)
+        image_path = _safe.checked(image, [civitai_base_path], _safe.MEDIA, file=True)
         if not os.path.exists(image_path):
             return ""
         

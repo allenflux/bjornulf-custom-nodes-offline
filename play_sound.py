@@ -1,8 +1,8 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import os
 import io
 import sys
-from pydub import AudioSegment
-from pydub.playback import play
 import torch
 import numpy as np
 from scipy.io import wavfile
@@ -31,6 +31,12 @@ class PlayAudio:
     
     def play_audio(self, anything, AUDIO=None, audio_path=None):
         # print(f"Debug - Entering play_audio: AUDIO={AUDIO}, audio_path={audio_path}")
+        try:
+            from pydub import AudioSegment
+            from pydub.playback import play
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 play_audio 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        audio_path = _safe.media(audio_path)
         try:
             # Case 1: AUDIO input is provided
             if AUDIO is not None:

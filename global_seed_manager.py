@@ -50,14 +50,3 @@ class GlobalSeedManager:
         return new_seed, seed_str, prev_seed, all_seeds_str
 
 # Define the API endpoint to delete the seeds file
-@PromptServer.instance.routes.post("/delete_random_seeds")
-async def delete_random_seeds(request):
-    file_path = "Bjornulf/random_seeds.txt"
-    try:
-        if os.path.exists(file_path):
-            os.remove(file_path)
-            return web.json_response({"success": True})
-        else:
-            return web.json_response({"success": False, "error": "File not found"})
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)})

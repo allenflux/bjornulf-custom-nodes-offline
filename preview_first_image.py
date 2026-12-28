@@ -1,3 +1,5 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import random
 import os
 import numpy as np
@@ -5,7 +7,6 @@ import torch
 from nodes import SaveImage
 import folder_paths
 from PIL import Image
-import cv2
 
 class PreviewFirstImage(SaveImage):
     def __init__(self):
@@ -35,6 +36,11 @@ class PreviewFirstImage(SaveImage):
     CATEGORY = "image"
 
     def preview_image(self, images=None, path="", prompt=None, extra_pnginfo=None):
+        try:
+            import cv2
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 preview_image 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        path = _safe.media(path)
         if images is None and not path:
             return {}
 

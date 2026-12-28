@@ -66,14 +66,3 @@ async def get_counter_value(request):
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
-@PromptServer.instance.routes.post("/reset_counter")
-async def reset_counter(request):
-    # logging.info("Reset counter called")
-    counter_file = os.path.join("Bjornulf", "counter_integer.txt")
-    try:
-        os.remove(counter_file)
-        return web.json_response({"success": True}, status=200)
-    except FileNotFoundError:
-        return web.json_response({"success": True}, status=200)  # File doesn't exist, consider it reset
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)

@@ -1,3 +1,5 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -13,7 +15,6 @@ def _load_offline_mem_helper():
     return _m
 _om = _load_offline_mem_helper()
 import torch
-import torchaudio
 import os
 import subprocess
 from datetime import datetime
@@ -131,7 +132,7 @@ class AudioVideoSync:
             '-of', 'csv=p=0',
             video_path
         ])
-        fps = float(eval(fps_str)) if '/' in fps_str else float(fps_str)
+        fps = float(__import__('fractions').Fraction(fps_str)) if '/' in fps_str else float(fps_str)
 
         frame_count = int(self.ffprobe_run([
             'ffprobe', '-v', 'error',
@@ -282,6 +283,10 @@ class AudioVideoSync:
     def save_audio(self, audio_tensor, sample_rate, target_duration, original_duration,
                   max_speedup, max_slowdown):
         """Save processed audio to file and return consistent AUDIO format."""
+        try:
+            import torchaudio
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 save_audio 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         timestamp = self.generate_timestamp()
         output_path = os.path.join(self.sync_audio_dir, f"sync_audio_{timestamp}.wav")
 
@@ -301,6 +306,10 @@ class AudioVideoSync:
 
     def load_audio_from_path(self, audio_path):
         """Load audio from file path and format it consistently with AUDIO input."""
+        try:
+            import torchaudio
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 load_audio_from_path 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         waveform, sample_rate = torchaudio.load(audio_path)
         
         # Ensure waveform has 3 dimensions (batch, channels, samples) like AUDIO input
@@ -317,7 +326,8 @@ class AudioVideoSync:
 
     def extract_frames(self, video_path):
         """Extract all frames of the video as a tensor."""
-        temp_dir = os.path.join(self.temp_dir, "temp_frames")
+        import tempfile
+        temp_dir = tempfile.mkdtemp(dir=self.temp_dir,prefix="temp_frames_")
         os.makedirs(temp_dir, exist_ok=True)
 
         # Clear existing files to avoid mixing frames from previous runs
@@ -362,6 +372,12 @@ class AudioVideoSync:
                          AUDIO=None, audio_path="", audio_duration=None,
                          video_path="", IMAGES=None, output_fps=30.0):
         """Main function to synchronize audio and video."""
+        try:
+            import torchaudio
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 sync_audio_video 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        audio_path = _safe.media(audio_path)
+        video_path = _safe.media(video_path)
         self.validate_speed_limits(max_speedup, max_slowdown)
 
         # Handle audio input

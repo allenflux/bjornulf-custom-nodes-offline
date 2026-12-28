@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -33,6 +34,7 @@ class LoadImageWithTransparencyFromPath:
 
     def load_image_alpha(self, image_path):
         # Validate that image_path is not None or empty
+        image_path = _safe.media(image_path)
         if not image_path:
             raise ValueError("image_path cannot be None or empty")
 

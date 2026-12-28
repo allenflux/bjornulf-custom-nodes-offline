@@ -66,7 +66,7 @@ class FreeVRAM:
         }
         
         try:
-            response = requests.post(url, headers=headers, data=json.dumps(payload))
+            response = requests.post(url, headers=headers, data=json.dumps(payload), timeout=(5, 15))
             response.raise_for_status()
             print("HTTP request triggered successfully")
         except requests.exceptions.RequestException as e:

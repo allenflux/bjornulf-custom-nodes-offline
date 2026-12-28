@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import numpy as np
 from PIL import Image
@@ -22,6 +23,7 @@ class SaveImagePath:
 
     def save_image_path(self, image, path, prompt=None, extra_pnginfo=None):
         # Ensure the output directory exists
+        path = _safe.output(path, {".png"})
         os.makedirs(os.path.dirname(path), exist_ok=True)
 
         # Convert the image from ComfyUI format to PIL Image
@@ -49,4 +51,4 @@ class SaveImagePath:
 
         print(f"Image saved as: {path}")
 
-        return {"ui": {"images": [{"filename": path, "type": "output"}]}}
+        return {"ui": {"images": [{"filename": os.path.basename(path), "subfolder": os.path.relpath(os.path.dirname(path),_safe.folder_paths.get_output_directory()).replace(os.sep,"/"), "type": "output"}]}}

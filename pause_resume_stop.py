@@ -1,9 +1,8 @@
+from __future__ import annotations
 import time
 from aiohttp import web
 from server import PromptServer
 # import logging
-from pydub import AudioSegment
-from pydub.playback import play
 import os
 import io
 import sys
@@ -34,6 +33,11 @@ class PauseResume:
     
     def play_audio(self):
         # Check if the operating system is Windows
+        try:
+            from pydub import AudioSegment
+            from pydub.playback import play
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 play_audio 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         if sys.platform.startswith('win'):
             try:
                 # Load the audio file into memory

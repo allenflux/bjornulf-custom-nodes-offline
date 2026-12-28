@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import torch
 from pathlib import Path
 import os
@@ -79,6 +80,8 @@ class SpeechToText:
 
     def transcribe_audio(self, model_size, AUDIO=None, audio_path=None, video_path=None):
         # Check Python version and warn if 3.12 or higher
+        audio_path = _safe.media(audio_path)
+        video_path = _safe.media(video_path)
         if sys.version_info > (3, 12):
             logging.warning("⚠️⚠️⚠️ Warning: You are using Python {}.{} or higher. This may cause compatibility issues with some dependencies (e.g., faster_whisper). Consider using Python 3.11 or 3.12 instead. ⚠️⚠️⚠️".format(sys.version_info.major, sys.version_info.minor))
         import faster_whisper

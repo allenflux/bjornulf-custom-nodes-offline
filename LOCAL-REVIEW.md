@@ -1,0 +1,2 @@
+仅本地评估。CIVITAI_API_TOKEN 只经服务端注入，清空 api_token。CivitAI 和 OpenAI 接口执行时才加载各自 SDK，在线功能未测。
+原始 SHA-256 ec114311ed3968de3579a543e52ac9f14282359fc67a3f0f12595a338112b322

@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -18,7 +19,6 @@ import requests
 from PIL import Image
 import numpy as np
 import torch
-import fal_client
 from io import BytesIO
 import json
 import threading
@@ -107,8 +107,13 @@ class APIGenerateFalAI:
 
     async def generate_single_image_async(self, input_data, api_token, model):
         try:
+            import fal_client
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 generate_single_image_async 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        try:
             # Set the environment variable for the API token
-            os.environ['FAL_KEY'] = api_token
+            if not os.getenv("FAL_KEY") or (api_token and api_token != os.getenv("FAL_KEY")):
+                raise ValueError("请由管理员设置 FAL_KEY，工作流中 api_token 留空。")
             
             # Submit request and get request ID
             handler = await fal_client.submit_async(
@@ -126,12 +131,11 @@ class APIGenerateFalAI:
 
             # Get image URL and download image
             image_url = result['images'][0]['url']
-            image_response = requests.get(image_url)
-            if image_response.status_code != 200:
-                raise ConnectionError(f"Failed to download image: Status code {image_response.status_code}")
-
-            # Process image
-            img = Image.open(BytesIO(image_response.content))
+            from ._safe_net import bounded_download_bytes
+            _st, _h, _raw = bounded_download_bytes(image_url, connect_timeout=10, read_timeout=30, total_timeout=60, max_bytes=64 * 1024 * 1024, allow_redirects=True, validate_ssrf=True, raise_for_status=False, return_response_meta=True)
+            if _st != 200:
+                raise ConnectionError(f"Failed to download image: Status code {_st}")
+            img = Image.open(BytesIO(_raw))
             if img.mode != 'RGB':
                 img = img.convert('RGB')
 
@@ -158,8 +162,11 @@ class APIGenerateFalAI:
             raise Exception(f"Error generating image: {str(e)}")
 
     def generate(self, api_token, model, prompt, number_of_images=1, seed=-1, timeout=300):
+        if api_token:
+            raise ValueError("请清空 api_token，仅支持服务端 FAL_KEY。")
+        api_token = os.getenv("FAL_KEY")
         if not api_token:
-            raise ValueError("API token is required")
+            raise ValueError("缺少 FAL_KEY，请由管理员设置服务端 FAL_KEY 后重启，节点 api_token 留空。")
             
         self._interrupt_event.clear()
         empty_image = _om.guarded_zeros((1, 1024, 1024, 3))  # Default size
@@ -242,19 +249,24 @@ class APIGenerateFalAI:
 
     def recover_image_by_request_id(self, request_id, api_token, model):
         try:
+            import fal_client
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 recover_image_by_request_id 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        try:
             # Set the environment variable for the API token
-            os.environ['FAL_KEY'] = api_token
+            if not os.getenv("FAL_KEY") or (api_token and api_token != os.getenv("FAL_KEY")):
+                raise ValueError("请由管理员设置 FAL_KEY，工作流中 api_token 留空。")
             
             result = fal_client.result(model, request_id)
             if not result or 'images' not in result or not result['images']:
                 raise ValueError(f"No valid result for request ID {request_id}")
 
             image_url = result['images'][0]['url']
-            image_response = requests.get(image_url)
-            if image_response.status_code != 200:
-                raise ConnectionError(f"Failed to download image: Status code {image_response.status_code}")
-
-            img = Image.open(BytesIO(image_response.content))
+            from ._safe_net import bounded_download_bytes
+            _st, _h, _raw = bounded_download_bytes(image_url, connect_timeout=10, read_timeout=30, total_timeout=60, max_bytes=64 * 1024 * 1024, allow_redirects=True, validate_ssrf=True, raise_for_status=False, return_response_meta=True)
+            if _st != 200:
+                raise ConnectionError(f"Failed to download image: Status code {_st}")
+            img = Image.open(BytesIO(_raw))
             if img.mode != 'RGB':
                 img = img.convert('RGB')
 

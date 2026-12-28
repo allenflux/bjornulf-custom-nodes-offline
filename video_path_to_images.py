@@ -1,3 +1,5 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -13,7 +15,6 @@ def _load_offline_mem_helper():
     return _m
 _om = _load_offline_mem_helper()
 import os
-import cv2
 import numpy as np
 import torch
 from PIL import Image
@@ -35,6 +36,11 @@ class VideoToImagesList:
     CATEGORY = "Bjornulf"
 
     def video_to_images(self, video_path, frame_interval=1, max_frames=0):
+        try:
+            import cv2
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 video_to_images 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        video_path = _safe.media(video_path)
         if not os.path.exists(video_path):
             raise FileNotFoundError(f"Video file not found: {video_path}")
         

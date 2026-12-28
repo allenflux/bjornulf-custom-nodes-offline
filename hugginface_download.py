@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -56,11 +57,14 @@ class HuggingFaceDownloader:
         download_dir = "Unknown"
         try:
             # Set the Hugging Face token
-            os.environ["HF_TOKEN"] = hf_token
+            if hf_token.strip():
+                raise ValueError("请清空 hf_token，并由管理员在服务端设置 HF_TOKEN。")
+            hf_token = os.environ.get("HF_TOKEN")
+            _safe.checked(filename, [folder_paths.models_dir], {".safetensors",".gguf"})
             
             # Determine the download directory
             if custom_path:
-                download_dir = custom_path
+                download_dir = _safe.checked(custom_path,[folder_paths.models_dir])
             else:
                 folder_key = self.MODELS_DIR[model_type]
                 download_dir = folder_paths.get_folder_paths(folder_key)[0]
@@ -84,7 +88,6 @@ class HuggingFaceDownloader:
                     subfolder=None,
                     token=hf_token,
                     local_dir=download_dir,
-                    callbacks=[progress_callback]
                 )
                 source = "directly"
             except EntryNotFoundError:
@@ -96,7 +99,6 @@ class HuggingFaceDownloader:
                     subfolder=subfolder,
                     token=hf_token,
                     local_dir=download_dir,
-                    callbacks=[progress_callback]
                 )
                 source = f"subfolder {subfolder}"
             

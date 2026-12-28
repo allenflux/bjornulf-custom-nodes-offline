@@ -5,7 +5,6 @@ import json
 import numpy as np
 import torch
 from PIL import Image
-from openai import OpenAI
 
 class OpenAIVisionNode:
     """
@@ -36,7 +35,11 @@ class OpenAIVisionNode:
         if not api_key:
             api_key = os.environ.get('OPENAI_API_KEY')
             if not api_key:
-                return ("No OpenAI API key provided. Please enter your API key or set the OPENAI_API_KEY environment variable.",)
+                raise ValueError("缺少 OPENAI_API_KEY。请在服务环境设置 OPENAI_API_KEY=<你的密钥>，或填写节点 api_key。")
+        try:
+            from openai import OpenAI
+        except ImportError as exc:
+            raise RuntimeError("OpenAI Vision 需要 openai SDK，请在 ComfyUI 环境离线安装后重启。") from exc
         
         # Map selected model to actual model identifier
         model_mapping = {
@@ -80,7 +83,7 @@ class OpenAIVisionNode:
             base64_image = base64.b64encode(image_bytes.getvalue()).decode('utf-8')
             
             # Create OpenAI client
-            client = OpenAI(api_key=api_key)
+            client = OpenAI(api_key=api_key, timeout=60.0)
             
             # Create completion with the Vision API
             response = client.responses.create(

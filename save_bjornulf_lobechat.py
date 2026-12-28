@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -74,9 +75,8 @@ class SaveBjornulfLobeChat:
 
         # Update the symbolic link in the output directory
         link_path = "./output/BJORNULF_API_LAST_IMAGE.png"
-        if os.path.exists(link_path):
-            os.remove(link_path)
-        os.symlink(os.path.abspath(filename), link_path)
+        from shutil import copyfile
+        copyfile(filename, _safe.output(link_path,{".png"}))
 
         # Save the image with the determined filename
         img.save(os.path.abspath(filename), format="PNG", pnginfo=metadata)
@@ -119,7 +119,7 @@ class SaveBjornulfLobeChat:
         }
         
         try:
-            response = requests.post(url, headers=headers, data=json.dumps(payload))
+            response = requests.post(url, headers=headers, data=json.dumps(payload), timeout=(5, 15))
             response.raise_for_status()
             print("HTTP request triggered successfully")
         except requests.exceptions.RequestException as e:

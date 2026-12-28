@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import subprocess
 import json
 from pathlib import Path
@@ -196,6 +197,8 @@ Container Format: {container_format}
 
     def get_video_info(self, video_path: str, ffprobe_path: str, use_python_ffmpeg: bool):
         """Get detailed information about a video file."""
+        video_path = _safe.media(video_path)
+        ffprobe_path = _safe.tool(ffprobe_path,"ffprobe")
         video_path = os.path.abspath(video_path)
         if not os.path.exists(video_path):
             raise ValueError(f"Video file not found: {video_path}")

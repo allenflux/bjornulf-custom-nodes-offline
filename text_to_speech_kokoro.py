@@ -50,12 +50,11 @@ def download_if_not_exists(url, dest_path):
     """Download a file from a URL if it doesn't already exist."""
     if not os.path.exists(dest_path):
         print(f"Downloading {os.path.basename(dest_path)}...")
-        os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-        response = requests.get(url, stream=True)
-        response.raise_for_status()
-        with open(dest_path, 'wb') as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                f.write(chunk)
+        from ._safe_net import bounded_download_to_file
+        bounded_download_to_file(
+            url, dest_path, connect_timeout=10, read_timeout=30, total_timeout=300,
+            max_bytes=1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+        )
         print(f"Downloaded {os.path.basename(dest_path)}")
 
 class KokoroTTS:

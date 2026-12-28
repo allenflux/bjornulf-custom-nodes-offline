@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import comfy.sd
 import comfy.utils
@@ -22,6 +23,7 @@ class LoaderLoraWithPath:
     CATEGORY = "Bjornulf"
 
     def load_lora(self, model, lora_path, strength_model, strength_clip, clip=None):
+        lora_path = _safe.checked(lora_path, _safe.folder_paths.get_folder_paths("loras"), {".safetensors"},file=True)
         try:
             if not os.path.isfile(lora_path):
                 print(f"Error: Lora file not found at path: {lora_path}")

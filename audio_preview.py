@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import shutil
 import time
@@ -22,6 +23,7 @@ class AudioPreview:
     OUTPUT_NODE = True
 
     def preview_audio(self, audio_path, autoplay, loop):
+        audio_path = _safe.media(audio_path)
         try:
             # Validate input
             if not audio_path or not isinstance(audio_path, str) or not audio_path.strip():
@@ -45,15 +47,21 @@ class AudioPreview:
                     raise ValueError("URL does not have a file extension.")
                 dest_name = f"{base_name}_{timestamp}_{uuid_str}{ext}"
                 dest_path = os.path.join(dest_dir, dest_name)
+                if ext.lower() not in {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".webm"}:
+                    raise ValueError(f"Unsupported audio file extension: {ext!r}")
                 try:
-                    urllib.request.urlretrieve(audio_path, dest_path)
+                    from ._safe_net import bounded_download_to_file
+                    bounded_download_to_file(
+                        audio_path, dest_path,
+                        connect_timeout=10, read_timeout=30, total_timeout=90,
+                        max_bytes=128 * 1024 * 1024, allow_redirects=False, trust_env=False,
+                        validate_ssrf=True, allow_env_vars=("BJORNULF_ALLOWED_URL_HOSTS",), block_private=True,
+                    )
                 except Exception as e:
-                    raise ValueError(f"Failed to download audio from URL: {audio_path}. Error: {e}")
+                    raise ValueError(f"Failed to download audio from URL: {e}")
             else:
-                # Handle local file input
-                audio_path = os.path.abspath(audio_path)
-                if not os.path.exists(audio_path):
-                    raise FileNotFoundError(f"Audio file not found: {audio_path}")
+                # Handle local file input (strictly confined to ComfyUI media directories)
+                audio_path = _safe.media(audio_path, {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".webm"})
                 ext = os.path.splitext(audio_path)[1]
                 dest_name = f"{base_name}_{timestamp}_{uuid_str}{ext}"
                 dest_path = os.path.join(dest_dir, dest_name)

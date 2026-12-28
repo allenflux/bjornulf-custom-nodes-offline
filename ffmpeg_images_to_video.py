@@ -1,10 +1,11 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import os
 import numpy as np
 import torch
 import subprocess
 import json
 from PIL import Image
-import soundfile as sf
 import glob
 import logging
 
@@ -166,6 +167,11 @@ class imagesToVideo:
         return next_filename
 
     def image_to_video(self, images, fps, name_prefix, use_python_ffmpeg=False, audio=None, audio_path=None, FFMPEG_CONFIG_JSON=None):
+        try:
+            import soundfile as sf
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 image_to_video 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        audio_path = _safe.media(audio_path)
         ffmpeg_config = self.parse_ffmpeg_config(FFMPEG_CONFIG_JSON)
         
         format = "mp4"
@@ -174,18 +180,16 @@ class imagesToVideo:
         
         # Remove any extension from name_prefix and create output_base
         name_prefix = os.path.splitext(name_prefix)[0]
-        output_base = os.path.join("output", name_prefix)
+        output_base = _safe.output(name_prefix,None)
+        if format.lower() not in {"mp4","mov","avi","webm","mkv","gif","m4v"}:
+            raise ValueError("请为 container_format 选择支持的视频格式。")
         
         # Get the next filename using the corrected function
         output_file = self.get_next_filename(output_base, format)
         
         # Clean up and prepare temporary directory
-        temp_dir = os.path.join("Bjornulf", "temp_images_imgs2video")  # Use os.path.join for cross-platform compatibility
-        if os.path.exists(temp_dir) and os.path.isdir(temp_dir):
-            for file in os.listdir(temp_dir):
-                os.remove(os.path.join(temp_dir, file))
-            os.rmdir(temp_dir)
-        
+        import tempfile
+        temp_dir = tempfile.mkdtemp(prefix="bjornulf_")
         # Create necessary directories
         os.makedirs(temp_dir, exist_ok=True)
         os.makedirs(os.path.dirname(output_file) if os.path.dirname(output_file) else ".", exist_ok=True)
@@ -219,6 +223,7 @@ class imagesToVideo:
         if ffmpeg_config and ffmpeg_config["ffmpeg"]["path"]:
             ffmpeg_path = ffmpeg_config["ffmpeg"]["path"]
 
+        ffmpeg_path = _safe.tool(ffmpeg_path,"ffmpeg")
         ffmpeg_cmd = [
             ffmpeg_path,
             "-y",
@@ -320,6 +325,8 @@ class imagesToVideo:
             print(f"Error creating video: {e}")
             comment = f"Error creating video: {e}"
         finally:
+            import shutil
+            shutil.rmtree(temp_dir,ignore_errors=True)
             # Only remove temp_audio_file if it was created here (not if it's an external path)
             if temp_audio_file and audio_path != temp_audio_file:
                 print("Temporary files not removed for debugging purposes.")

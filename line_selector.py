@@ -254,16 +254,6 @@ class LineSelector:
     def IS_CHANGED(cls, **kwargs):
         return float("NaN")
 
-@PromptServer.instance.routes.post("/reset_line_selector_counter")
-async def reset_line_selector_counter(request):
-    counter_file = os.path.join("Bjornulf", "line_selector_counter.txt")
-    try:
-        os.remove(counter_file)
-        return web.json_response({"success": True}, status=200)
-    except FileNotFoundError:
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
 
 @PromptServer.instance.routes.post("/get_line_selector_counter")
 async def get_line_selector_counter(request):

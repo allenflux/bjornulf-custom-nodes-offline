@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import folder_paths
 from nodes import SaveImage
@@ -19,7 +20,8 @@ class SaveImageToFolder(SaveImage):
 
     def save_images(self, images, folder_name, prompt=None, extra_pnginfo=None):
         # Create the custom folder within the output directory
-        custom_folder = os.path.join(folder_paths.get_output_directory(), folder_name)
+        custom_folder = _safe.output(folder_name,None)
+        folder_name = os.path.relpath(custom_folder,folder_paths.get_output_directory())
         os.makedirs(custom_folder, exist_ok=True)
         
         # Call the parent's save_images with filename_prefix set to "folder_name/"

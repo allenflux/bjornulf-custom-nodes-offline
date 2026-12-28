@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import re
 import folder_paths
@@ -40,7 +41,7 @@ class SaveGlobalVariables:
             filename_clean = os.path.basename(filename.strip())
             if not filename_clean.endswith('.txt'):
                 filename_clean += '.txt'
-            file_path = os.path.join(self.global_vars_dir, filename_clean)
+            file_path = _safe.checked(_safe.leaf(filename_clean),[self.global_vars_dir],{".txt"})
         else:
             file_path = os.path.join(self.base_dir, 'GlobalVariables.txt')
 
@@ -144,7 +145,7 @@ class LoadGlobalVariables:
             if not target_file.endswith('.txt'):
                 target_file += '.txt'
             # Load from GlobalVariables subdirectory
-            file_path = os.path.join(self.global_vars_dir, target_file)
+            file_path = _safe.checked(_safe.leaf(target_file),[self.global_vars_dir],{".txt"})
         else:
             # Load default GlobalVariables.txt from base directory
             file_path = os.path.join(self.base_dir, 'GlobalVariables.txt')

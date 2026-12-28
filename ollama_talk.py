@@ -1,19 +1,16 @@
+from __future__ import annotations
 import requests
 import json
 import logging
 import hashlib
 from typing import Dict, Any
 from server import PromptServer
-from pydub import AudioSegment
-from pydub.playback import play
 from aiohttp import web
 import sys
 import os
 import time
 import glob
 import io
-import ollama
-from ollama import Client
 
 class OllamaTalk:
     @classmethod
@@ -62,6 +59,11 @@ class OllamaTalk:
     
     def play_audio(self):
         try:
+            from pydub import AudioSegment
+            from pydub.playback import play
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 play_audio 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        try:
             if sys.platform.startswith('win'):
                 try:
                     audio_file = os.path.join(os.path.dirname(__file__), 'bell.m4a')
@@ -101,6 +103,10 @@ class OllamaTalk:
         return ""
 
     def process_ollama_request(self, user_prompt, answer_single_line, max_tokens, use_context_file=False):
+        try:
+            from ollama import Client
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 process_ollama_request 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         if self.OLLAMA_CONFIG is None:
             self.OLLAMA_CONFIG = {
                 "model": "llama3.2:3b",
@@ -188,6 +194,7 @@ class OllamaTalk:
             result, updated_context = self.process_ollama_request(user_prompt, answer_single_line, max_tokens, use_context_file)
             return (result, updated_context, OLLAMA_JOB["prompt"] if OLLAMA_JOB else "")
     
+
 @PromptServer.instance.routes.post("/bjornulf_ollama_send_prompt")
 async def resume_node(request):
     if OllamaTalk.current_instance:
@@ -262,47 +269,6 @@ def get_next_filename(base_path, base_name):
     next_number = max(numbers) + 1 if numbers else 1
     return f"{base_name}.{next_number:03d}.txt"
 
-@PromptServer.instance.routes.post("/reset_lines_context")
-def reset_lines_context(request):
-    # logging.info("Reset lines counter called")
-    base_dir = os.path.join("Bjornulf", "ollama")
-    base_file = "ollama_context"
-    counter_file = os.path.join(base_dir, f"{base_file}.txt")
-    
-    try:
-        if os.path.exists(counter_file):
-            # Get new filename and rename
-            new_filename = os.path.join(base_dir, get_next_filename(base_dir, base_file))
-            os.rename(counter_file, new_filename)
-            # logging.info(f"Renamed {counter_file} to {new_filename}")
-            
-            # Send notification through ComfyUI
-            notification = {
-                "ui": {
-                    "notification_text": [f"Context file renamed to: {os.path.basename(new_filename)}"]
-                }
-            }
-            return web.json_response({
-                "success": True, 
-                **notification
-            }, status=200)
-        
-        return web.json_response({
-            "success": True,
-            "ui": {
-                "notification_text": ["No context file to rename"]
-            }
-        }, status=200)
-        
-    except Exception as e:
-        error_msg = str(e)
-        return web.json_response({
-            "success": False, 
-            "error": error_msg,
-            "ui": {
-                "notification_text": [f"Error renaming file: {error_msg}"]
-            }
-        }, status=500)
 
 @PromptServer.instance.routes.post("/bjornulf_ollama_interrupt")
 async def interrupt_node(request):

@@ -1,3 +1,5 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -18,8 +20,6 @@ import requests
 import numpy as np
 import io
 import torch
-from pydub import AudioSegment
-from pydub.playback import play
 import urllib.parse
 import os
 import sys
@@ -111,13 +111,12 @@ class TextToSpeech:
         url = f"{TTS_config['url']}/tts_stream?language={language_code}&speaker_wav={speaker_wav}&text={encoded_text}"
         
         try:
-            response = requests.get(url, stream=True)
-            response.raise_for_status()  # Raises an HTTPError for 4xx/5xx status codes
-
-            audio_data = io.BytesIO()
-            for chunk in response.iter_content(chunk_size=8192):
-                audio_data.write(chunk)
-            
+            from ._safe_net import bounded_download_bytes
+            payload = bounded_download_bytes(
+                url, connect_timeout=10, read_timeout=30, total_timeout=90,
+                max_bytes=128 * 1024 * 1024, allow_redirects=False,
+            )
+            audio_data = io.BytesIO(payload)
             audio_data.seek(0)
             # Check if the audio data is empty
             if audio_data.getbuffer().nbytes == 0:
@@ -133,6 +132,10 @@ class TextToSpeech:
             raise  # Re-raise any other unexpected exceptions
 
     def play_audio(self, audio: AudioSegment) -> None:
+        try:
+            from pydub.playback import play
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 play_audio 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         if sys.platform.startswith('win'):
             try:
                 import winsound
@@ -143,6 +146,10 @@ class TextToSpeech:
             play(audio)
             
     def process_audio_data(self, autoplay: bool, audio_data: io.BytesIO, save_path: str) -> Tuple[Dict[str, Any], str, float]:
+        try:
+            from pydub import AudioSegment
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 process_audio_data 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         try:
             audio = AudioSegment.from_mp3(audio_data)
             sample_rate = audio.frame_rate
@@ -198,7 +205,7 @@ class TextToSpeech:
             speaker_wav = config["speaker_wav"]
             
             sanitized_text = self.sanitize_text(text)
-            save_path = os.path.join("Bjornulf_TTS", config["language"], speaker_wav, f"{sanitized_text}.wav")
+            save_path = _safe.checked(_safe.leaf(config["language"]) + "/" + _safe.leaf(speaker_wav) + "/" + _safe.leaf(f"{sanitized_text}.wav"), ["Bjornulf_TTS"], {".wav"})
             full_path = os.path.abspath(save_path)
             os.makedirs(os.path.dirname(full_path), exist_ok=True)
 

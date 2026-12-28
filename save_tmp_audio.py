@@ -1,7 +1,8 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import os
 import shutil
 import numpy as np
-import soundfile as sf
 import torch
 
 class SaveTmpAudio:
@@ -21,6 +22,11 @@ class SaveTmpAudio:
 
     def save_audio(self, audio=None, audio_path=None):
         # Ensure the output directory exists
+        try:
+            import soundfile as sf
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 save_audio 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        audio_path = _safe.media(audio_path)
         os.makedirs("./output", exist_ok=True)
 
         # Check if neither input is provided

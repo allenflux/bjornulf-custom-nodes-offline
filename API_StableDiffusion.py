@@ -89,7 +89,8 @@ class APIGenerateStability:
             "https://api.stability.ai/v2beta/stable-image/generate/ultra",
             headers=headers,
             files=files,
-            data=form_data
+            data=form_data,
+            timeout=(10, 90),
         )
 
         if response.status_code == 200:

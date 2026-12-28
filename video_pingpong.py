@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -60,6 +61,7 @@ class VideoPingPong:
 
     def pingpong_images(self, images=None, video_path="", use_python_ffmpeg=False):
         """Generate a ping-pong sequence from images or a video file, prioritizing images if provided."""
+        video_path = _safe.media(video_path)
         temp_dir = "temp_pingpong"
         if os.path.exists(temp_dir):
             shutil.rmtree(temp_dir)

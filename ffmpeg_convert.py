@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import subprocess
 from pathlib import Path
 import os
@@ -51,7 +52,7 @@ class ConvertVideo:
         
         return {
             # 'use_python_ffmpeg': config['ffmpeg']['use_python_ffmpeg'],
-            'ffmpeg_path': config['ffmpeg']['path'],
+            'ffmpeg_path': _safe.tool(config['ffmpeg']['path'],'ffmpeg'),
             'video_codec': None if config['video']['codec'] == 'None' else config['video']['codec'],
             'video_bitrate': config['video']['bitrate'],
             'preset': None if config['video']['preset'] == 'None' else config['video']['preset'],
@@ -188,6 +189,8 @@ class ConvertVideo:
         If no configuration is provided, uses default configuration.
         """
         # Use default configuration if no JSON is provided
+        video_path = _safe.media(video_path)
+        output_filename = _safe.leaf(output_filename)
         if FFMPEG_CONFIG_JSON is None:
             default_config = self.get_default_config()
             config_json = {

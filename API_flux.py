@@ -133,7 +133,8 @@ class APIGenerateFlux:
         response = requests.post(
             f'https://api.bfl.ml/v1/{model}',
             headers=headers,
-            json=payload
+            json=payload,
+            timeout=(10, 60),
         )
         
         if response.status_code != 200:
@@ -141,12 +142,16 @@ class APIGenerateFlux:
 
         request_id = response.json()['id']
         
-        # Poll for results
+        # Poll for results (bounded to 300s max)
+        _poll_deadline = time.monotonic() + 300.0
         while True:
+            if time.monotonic() > _poll_deadline:
+                raise TimeoutError("Flux API polling exceeded 300s timeout.")
             time.sleep(0.5)
             result = requests.get(
                 f"https://api.bfl.ml/v1/get_result?id={request_id}",
-                headers=headers
+                headers=headers,
+                timeout=(10, 30),
             )
             
             if result.status_code != 200:
@@ -159,14 +164,14 @@ class APIGenerateFlux:
                 image_url = data['result']['sample']
                 
                 # Download and process image
-                image_response = requests.get(image_url)
-                if image_response.status_code == 200:
+                from ._safe_net import bounded_download_bytes
+                _st, _h, _raw = bounded_download_bytes(image_url, connect_timeout=10, read_timeout=30, total_timeout=60, max_bytes=64 * 1024 * 1024, allow_redirects=True, validate_ssrf=True, raise_for_status=False, return_response_meta=True)
+                if _st == 200:
                     next_num = self.get_next_number()
                     filename = f"{next_num:03d}.png"
                     filepath = os.path.join("output/API/BlackForestLabs", filename)
-                    
                     with open(filepath, 'wb') as f:
-                        f.write(image_response.content)
+                        f.write(_raw)
                     
                     img = Image.open(filepath)
                     if img.mode != 'RGB':

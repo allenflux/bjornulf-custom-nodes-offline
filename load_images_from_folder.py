@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -59,7 +60,7 @@ class LoadImagesFromSelectedFolder:
         script_dir = os.path.dirname(os.path.abspath(__file__))
         comfyui_root = os.path.abspath(os.path.join(script_dir, '..', '..'))
         output_dir = os.path.join(comfyui_root, 'output')
-        folder_path = os.path.join(output_dir, selected_folder.split(" (")[0])
+        folder_path = _safe.checked(selected_folder.split(" (")[0], [output_dir],directory=True)
         
         images_by_resolution = {}
 
@@ -74,7 +75,7 @@ class LoadImagesFromSelectedFolder:
             return (None, None, None)
 
         for image_file in image_files:
-            image_path = os.path.join(folder_path, image_file)
+            image_path = _safe.checked(image_file,[folder_path],_safe.MEDIA,file=True)
             img = Image.open(image_path)
             
             for i in ImageSequence.Iterator(img):

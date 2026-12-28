@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 # [comfyui-offline] 运行前内存预检与离线安全辅助加载
 def _load_offline_mem_helper():
@@ -13,7 +14,6 @@ def _load_offline_mem_helper():
     return _m
 _om = _load_offline_mem_helper()
 import base64
-import cv2
 import numpy as np
 import torch
 
@@ -34,6 +34,10 @@ class loadImageBase64Transparency:
 
     def convert_color(self, image):
         """Convert image color space while preserving alpha channel"""
+        try:
+            import cv2
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 convert_color 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         if len(image.shape) > 2 and image.shape[2] >= 4:
             # Handle BGRA to RGBA conversion
             return cv2.cvtColor(image, cv2.COLOR_BGRA2RGBA)
@@ -46,6 +50,10 @@ class loadImageBase64Transparency:
 
     def load_image(self, base64_data, prompt=None, extra_pnginfo=None):
         # Decode base64 data to image
+        try:
+            import cv2
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 load_image 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         nparr = np.frombuffer(base64.b64decode(base64_data), np.uint8)
         result = cv2.imdecode(nparr, cv2.IMREAD_UNCHANGED)
         

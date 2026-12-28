@@ -1,6 +1,7 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import json
 import subprocess
-import ffmpeg
 
 class FFmpegConfig:
     @classmethod
@@ -143,6 +144,7 @@ class FFmpegConfig:
                  video_bitrate, audio_bitrate, preset, pixel_format,
                  container_format, crf, force_fps, enabled_change_resolution, 
                  width, height, force_transparency_webm, enabled_static_video_bitrate, enabled_audio_bitrate):          
+        ffmpeg_path = _safe.tool(ffmpeg_path,"ffmpeg")
         config = {
             "ffmpeg_path": ffmpeg_path,
             "video_bitrate": video_bitrate if enabled_static_video_bitrate else None,

@@ -1,10 +1,11 @@
+from __future__ import annotations
+from . import _offline_paths as _safe
 import os
 import subprocess
 import tempfile
 from PIL import Image
 import numpy as np
 import torch
-import torchaudio
 import time
 import shutil
 
@@ -82,6 +83,12 @@ class CombineVideoAudio:
             raise
     
     def combine_audio_video(self, IMAGES=None, AUDIO=None, audio_path="", video_path="", fps=30.0):
+        try:
+            import torchaudio
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 combine_audio_video 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
+        audio_path = _safe.media(audio_path)
+        video_path = _safe.media(video_path)
         temp_dir = tempfile.mkdtemp(dir=self.temp_dir)
         try:
             # Handle audio input

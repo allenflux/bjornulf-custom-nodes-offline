@@ -1,3 +1,4 @@
+from . import _offline_paths as _safe
 import os
 import numpy as np
 import torch
@@ -25,10 +26,12 @@ class imgs2vid:
 
     def create_video(self, images, fps, video_name_NO_format, format, audio_path):
         # Remove any existing extension
+        audio_path = _safe.media(audio_path)
         video_name_NO_format = os.path.splitext(video_name_NO_format)[0]
         # Add the correct extension
-        output_file = f"{video_name_NO_format}.{format}"
-        temp_dir = "temp_images"
+        output_file = _safe.output(f"{video_name_NO_format}.{format}", {".mp4",".webm"})
+        import tempfile
+        temp_dir = tempfile.mkdtemp(prefix="bjornulf_")
         os.makedirs(temp_dir, exist_ok=True)
         # Ensure the output directory exists
         os.makedirs(os.path.dirname(output_file) if os.path.dirname(output_file) else ".", exist_ok=True)

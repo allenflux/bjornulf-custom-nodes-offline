@@ -187,25 +187,7 @@ class StyleSelector:
         )
 
 # API endpoints for counter management
-@PromptServer.instance.routes.post("/reset_style_list_counter")
-async def reset_style_list_counter(request):
-    try:
-        os.remove(STYLE_LIST_COUNTER_FILE)
-        return web.json_response({"success": True}, status=200)
-    except FileNotFoundError:
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
 
-@PromptServer.instance.routes.post("/reset_model_list_counter")
-async def reset_model_list_counter(request):
-    try:
-        os.remove(MODEL_LIST_COUNTER_FILE)
-        return web.json_response({"success": True}, status=200)
-    except FileNotFoundError:
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
 
 @PromptServer.instance.routes.post("/get_style_list_counter")
 async def get_style_list_counter(request):

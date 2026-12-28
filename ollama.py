@@ -1,5 +1,4 @@
-import ollama
-from ollama import Client
+from __future__ import annotations
 import logging
 import hashlib
 import os
@@ -98,6 +97,10 @@ class ollamaLoader:
     #     self.__class__._available_models = self.get_available_models()
 
     def connect_2_ollama(self, user_prompt, selected_model, system_prompt, keep_1min_in_vram,ollama_url, seed):
+        try:
+            from ollama import Client
+        except (ImportError,OSError) as _err:
+            raise RuntimeError(f"Bjornulf 调用 connect_2_ollama 时无法加载 {getattr(_err,'name',None) or _err}。请预置与当前 Python 和 Torch 匹配的离线运行库，详见 OFFLINE-NOTES.md。") from _err
         content_hash = hashlib.md5((user_prompt + selected_model + system_prompt).encode()).hexdigest()
 
         if content_hash != self.last_content_hash:

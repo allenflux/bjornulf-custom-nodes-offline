@@ -50,53 +50,8 @@ class LoopLinesSequential:
         return (lines[next_index], remaining_cycles - 1, next_index + 1)  # Added line number (1-based)
 
 # Server routes
-@PromptServer.instance.routes.post("/reset_lines_counter")
-async def reset_lines_counter(request):
-    logging.info("Reset lines counter called")
-    counter_file = os.path.join("Bjornulf", "counter_lines.txt")
-    try:
-        os.remove(counter_file)
-        return web.json_response({"success": True}, status=200)
-    except FileNotFoundError:
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
 
-@PromptServer.instance.routes.post("/increment_lines_counter")
-async def increment_lines_counter(request):
-    counter_file = os.path.join("Bjornulf", "counter_lines.txt")
-    try:
-        current_index = 0
-        try:
-            with open(counter_file, 'r') as f:
-                current_index = int(f.read().strip())
-        except (FileNotFoundError, ValueError):
-            pass
 
-        with open(counter_file, 'w') as f:
-            f.write(str(current_index + 1))
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
-
-@PromptServer.instance.routes.post("/decrement_lines_counter")
-async def decrement_lines_counter(request):
-    counter_file = os.path.join("Bjornulf", "counter_lines.txt")
-    try:
-        current_index = 0
-        try:
-            with open(counter_file, 'r') as f:
-                current_index = int(f.read().strip())
-        except (FileNotFoundError, ValueError):
-            pass
-
-        # Prevent negative values
-        new_index = max(-1, current_index - 1)
-        with open(counter_file, 'w') as f:
-            f.write(str(new_index))
-        return web.json_response({"success": True}, status=200)
-    except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
 
 @PromptServer.instance.routes.post("/get_current_line_number")
 async def get_current_line_number(request):
