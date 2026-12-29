@@ -12,7 +12,7 @@ class APIGenerateFlux:
             "required": {
                 "api_key": ("STRING", {
                     "multiline": False,
-                    "default": "1ae1f1cc-de28-4682-bc4c-6ac2fdff79cc"
+                    "default": ""
                 }),
                 "prompt": ("STRING", {
                     "multiline": True,

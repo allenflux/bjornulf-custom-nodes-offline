@@ -1,3 +1,9 @@
+# bjornulf-custom-nodes-offline 1.1.15
+
+在线模型下载开关保持不变。第三方镜像可匿名下载，只有服务商的 HTTPS 接口接收对应密钥。跨来源跳转不转发认证头。角色文件选择框按文件名稳定排序，文件集合和本次对照的首项不变。Flux 的 API 密钥默认为空。
+
+## 历史记录
+
 # bjornulf-custom-nodes-offline 1.1.13
 
 基于 1.1.12 版本的离线包，源包 SHA-256 为 `313223eeb80f3c8fbec7fb4d87ffde47698e4127a4dc8a31d34f6a5b34f136cd`。保留节点 ID、工作流参数、依赖与许可证。使用 Linux x86_64、CPython 3.12 和 ComfyUI 0.48.1，安装选项 `--mode local --no-deps --exit-on-fail`。

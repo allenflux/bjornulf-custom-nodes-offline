@@ -230,6 +230,10 @@ def _bounded_requests_open(
     sess = requests.Session() if owns_session else session
     if owns_session:
         sess.trust_env = trust_env
+        if validate_ssrf and block_private and not allow_env_vars and not trust_env and current_method == "GET":
+            from ._public_transport import PublicDownloadAdapter
+            sess.mount("https://", PublicDownloadAdapter())
+            sess.mount("http://", PublicDownloadAdapter())
 
     try:
         hops = _MAX_REDIRECTS if allow_redirects else 0

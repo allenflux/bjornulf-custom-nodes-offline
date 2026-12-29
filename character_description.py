@@ -12,7 +12,7 @@ class CharacterDescriptionGenerator:
             print(f"Warning: 'characters' folder not found at {characters_folder}")
             return {"required": {"character_file": (["No character files found"],)}}
         
-        json_files = [f for f in os.listdir(characters_folder) if f.endswith('.json')]
+        json_files = sorted(f for f in os.listdir(characters_folder) if f.endswith('.json'))
         
         if not json_files:
             print(f"Warning: No JSON files found in {characters_folder}")

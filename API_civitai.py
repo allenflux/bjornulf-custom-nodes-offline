@@ -137,7 +137,8 @@ def _download_headers(url, api_token):
     from urllib.parse import urlsplit
     target = urlsplit(url)
     if target.scheme != "https" or target.hostname not in ("civitai.com", "www.civitai.com", "civitai.green") or target.port not in (None, 443) or target.username is not None:
-        raise ValueError("civitai_token 只能用于受信任的 CivitAI HTTPS 下载地址。")
+        # A public model mirror can serve the file without receiving a CivitAI token.
+        return {}
     return {"Authorization": f"Bearer {api_token}"}
 
 
